@@ -350,10 +350,10 @@ androidComponents {
         variant.artifacts.use(copyTask).wiredWith { it.input }.toListenTo(SingleArtifact.APK.INSTANCE)
     }
 
-    // Install-time ART profile (see EmbeddedArtProfileTask) for the non-debuggable builds that get
-    // installed and timed: release, fdroidRelease, and benchmark (release-derived) so it can be measured.
+    // Install-time ART profile (see EmbeddedArtProfileTask) for the non-minified release builds
+    // (mergeDex* task only exists when minifyEnabled is false; fdroidRelease uses R8 where AGP
+    // compiles assets/dexopt/baseline.prof directly against the minified DEX).
     onVariants(selector().withBuildType('release')) { variant -> registerEmbeddedArtProfile(variant) }
-    onVariants(selector().withBuildType('fdroidRelease')) { variant -> registerEmbeddedArtProfile(variant) }
     onVariants(selector().withBuildType('benchmark')) { variant -> registerEmbeddedArtProfile(variant) }
 }
 
