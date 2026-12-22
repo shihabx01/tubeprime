@@ -143,7 +143,8 @@
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/app_icon"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -157,7 +158,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_classic"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -171,7 +173,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_fantasy"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -185,7 +188,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_glass_heart"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -199,7 +203,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_ruby"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -213,7 +218,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -227,7 +233,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_dark"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -241,7 +248,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_blaze"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -256,7 +264,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -269,7 +278,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -282,7 +292,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -295,7 +306,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_classic_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -308,7 +320,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_classic_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -321,7 +334,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_classic_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -334,7 +348,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_fantasy_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -347,7 +362,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_fantasy_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -360,7 +376,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_fantasy_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -373,7 +390,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_glass_heart_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -386,7 +404,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_glass_heart_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -399,7 +418,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_glass_heart_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -412,7 +432,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_ruby_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -425,7 +446,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_ruby_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -438,7 +460,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_ruby_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -451,7 +474,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -464,7 +488,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -477,7 +502,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -490,7 +516,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_dark_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -503,7 +530,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_dark_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -516,7 +544,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_dark_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -529,7 +558,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_blaze_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -542,7 +572,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_blaze_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -555,7 +586,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_blaze_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -568,7 +600,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_chrome"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -581,7 +614,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_red_crt"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -594,7 +628,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_pixel_play"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -607,7 +642,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_starry_night"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -620,7 +656,8 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_gta_vi"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
