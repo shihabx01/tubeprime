@@ -35,12 +35,19 @@ public final class DownloadMenu {
         DownloadStorage storage = new DownloadStorage(context);
 
         if (item.isDone()) {
+            if (storage.isPrivate(item.outputUri)) {
+                dialog.appendSingleButton(UiOptionItem.from(context.getString(R.string.mobile_download_save_gallery),
+                        optionItem -> {
+                            dialog.closeDialog();
+                            saveToGallery(context, item);
+                        }));
+            }
             dialog.appendSingleButton(UiOptionItem.from(context.getString(R.string.mobile_watch_share),
                     optionItem -> {
                         dialog.closeDialog();
                         share(context, item);
                     }));
-            if (!storage.isPrivate(item.outputUri)) { // MeeTube's own storage has no folder to show
+            if (!storage.isPrivate(item.outputUri)) { // TubePrime's own storage has no folder to show
                 dialog.appendSingleButton(UiOptionItem.from(context.getString(R.string.mobile_download_open_folder),
                         optionItem -> {
                             dialog.closeDialog();
@@ -93,6 +100,18 @@ public final class DownloadMenu {
 
         String subtitle = DownloadProgressText.of(context, item);
         dialog.showDialog(item.title + "\n" + subtitle);
+    }
+
+    /** Copies a completed private in-app / Smart Offline download into Phone Gallery without re-downloading. */
+    public static void saveToGallery(Context context, DownloadItem item) {
+        Context app = context.getApplicationContext();
+        com.newtube.mobile.ui.common.MobileSnackbar.show(context, R.string.mobile_download_saving_gallery);
+        new Thread(() -> {
+            boolean ok = new DownloadStorage(app).exportToGallery(item);
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() ->
+                    com.newtube.mobile.ui.common.MobileSnackbar.show(app,
+                            ok ? R.string.mobile_download_saved_gallery : R.string.mobile_download_file_missing));
+        }, "ExportToGallery").start();
     }
 
     public static void share(Context context, DownloadItem item) {

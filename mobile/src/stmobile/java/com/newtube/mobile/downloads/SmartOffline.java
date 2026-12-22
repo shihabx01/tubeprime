@@ -354,6 +354,7 @@ public final class SmartOffline {
                     }
                     DownloadItem item = DownloadItem.create(videoId, info.getTitle() != null ? info.getTitle() : videoId,
                             info.getAuthor(), "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg", option);
+                    item.destination = DownloadItem.DEST_APP;
                     registry.add(item);
                     DownloadDescription.save(context, videoId, info.getDescription());
                     batch.add((isShort ? "s" : "v") + item.id);

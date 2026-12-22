@@ -124,6 +124,7 @@ public final class DownloadPicker {
                 : quality == AUDIO_LOW ? DownloadOptions.lowAudio(info.getAdaptiveFormats())
                 : AutoDownload.pick(options, quality);
         if (preset == null && quality == AUDIO_LOW) preset = AutoDownload.pick(options, AutoDownload.AUDIO);
+        boolean defaultToGallery = !song && DownloadFolder.inGallery(context);
         if (preset != null) {
             DownloadRegistry registry = DownloadRegistry.instance(context);
             DownloadItem existing = registry.findKept(video.videoId, preset.kind);
@@ -134,19 +135,22 @@ public final class DownloadPicker {
                 registry.notifyChanged();
             }
             start(context, video, title, author, thumb, preset, existing != null && (preset.isAudioOnly()
-                    || (existing.qualityLabel != null && existing.qualityLabel.equals(preset.qualityLabel))), song);
+                    || (existing.qualityLabel != null && existing.qualityLabel.equals(preset.qualityLabel))),
+                    song, defaultToGallery);
             return;
         }
 
-        showOptions(context, video, title, author, thumb, options, lengthMs(info), 0, 0);
+        showOptions(context, video, title, author, thumb, options, lengthMs(info), 0, 0, defaultToGallery);
     }
 
     /** The rungs; with {@code clipEndMs > clipStartMs}, for that part of the video only (issue #241). */
     private static void showOptions(Context context, Video video, String title, String author, String thumb,
-                                    List<DownloadOption> options, long lengthMs, long clipStartMs, long clipEndMs) {
+                                    List<DownloadOption> options, long lengthMs, long clipStartMs, long clipEndMs,
+                                    boolean toGallery) {
         boolean clip = clipEndMs > clipStartMs;
         AppDialogPresenter dialog = AppDialogPresenter.instance(context);
         DownloadRegistry registry = DownloadRegistry.instance(context);
+        DownloadStorage storage = new DownloadStorage(context);
 
         for (DownloadOption option : options) {
             String label = option.isAudioOnly()
@@ -169,16 +173,42 @@ public final class DownloadPicker {
             String description = size.isEmpty() ? format : format + MetaSeparator.DOT + size;
 
             DownloadItem existing = clip ? null : registry.findKept(video.videoId, option.kind);
-            boolean alreadyHere = existing != null && (option.isAudioOnly()
+            boolean sameQuality = existing != null && (option.isAudioOnly()
                     || (existing.qualityLabel != null && existing.qualityLabel.equals(option.qualityLabel)));
+            boolean alreadyHere = sameQuality && (!toGallery || !storage.isPrivate(existing.outputUri));
             if (alreadyHere) {
                 description += MetaSeparator.DOT + context.getString(R.string.mobile_download_already);
             }
 
+            final DownloadItem existingFinal = existing;
+            final boolean exportExistingToGallery = toGallery && sameQuality && existing != null && storage.isPrivate(existing.outputUri);
             dialog.appendSingleButton(UiOptionItem.from(label, description, optionItem -> {
                 dialog.closeDialog();
-                start(context, video, title, author, thumb, option, alreadyHere, clipStartMs, clipEndMs, bytes, false);
+                if (exportExistingToGallery) {
+                    DownloadMenu.saveToGallery(context, existingFinal);
+                } else {
+                    start(context, video, title, author, thumb, option, alreadyHere, clipStartMs, clipEndMs, bytes, false, toGallery);
+                }
             }));
+        }
+
+        // Separate 1-tap destination switch for this download (does not alter default App-only behavior).
+        if (!toGallery) {
+            dialog.appendSingleButton(UiOptionItem.from(
+                    context.getString(R.string.mobile_download_to_gallery),
+                    context.getString(R.string.mobile_download_to_gallery_desc),
+                    optionItem -> {
+                        dialog.clearBackstack();
+                        showOptions(context, video, title, author, thumb, options, lengthMs, clipStartMs, clipEndMs, true);
+                    }));
+        } else {
+            dialog.appendSingleButton(UiOptionItem.from(
+                    context.getString(R.string.mobile_download_to_app),
+                    context.getString(R.string.mobile_download_to_app_desc),
+                    optionItem -> {
+                        dialog.clearBackstack();
+                        showOptions(context, video, title, author, thumb, options, lengthMs, clipStartMs, clipEndMs, false);
+                    }));
         }
 
         List<com.liskovsoft.mediaserviceinterfaces.data.MediaSubtitle> tracks = DownloadSubtitles.tracks(sSubtitles);
@@ -188,7 +218,7 @@ public final class DownloadPicker {
                     picked != null ? picked.getName() : context.getString(R.string.mobile_download_subtitles_off),
                     optionItem -> { // in the same sheet: a close then a new sheet flashed a second dim
                         askSubtitles(context, tracks, () -> showOptions(context, video, title, author, thumb,
-                                options, lengthMs, clipStartMs, clipEndMs));
+                                options, lengthMs, clipStartMs, clipEndMs, toGallery));
                     }));
         }
 
@@ -196,13 +226,14 @@ public final class DownloadPicker {
             dialog.appendSingleButton(UiOptionItem.from(context.getString(R.string.mobile_download_part),
                     context.getString(R.string.mobile_download_part_description), optionItem -> {
                         dialog.closeDialog();
-                        askPart(context, video, title, author, thumb, options, lengthMs);
+                        askPart(context, video, title, author, thumb, options, lengthMs, toGallery);
                     }));
         }
 
-        dialog.showDialog(clip
+        String sheetTitle = clip
                 ? context.getString(R.string.mobile_download_part_title, DownloadOptions.clipLabel(clipStartMs, clipEndMs))
-                : context.getString(R.string.dialog_download));
+                : context.getString(toGallery ? R.string.mobile_download_to_gallery : R.string.mobile_download_title_app);
+        dialog.showDialog(sheetTitle);
     }
 
     /** Off, or one of the video's languages; remembered, then back to the rungs. */
@@ -241,7 +272,7 @@ public final class DownloadPicker {
      * storyboard (the seek preview's), a two-handle slider, and the times to type for precision.
      */
     private static void askPart(Context context, Video video, String title, String author, String thumb,
-                                List<DownloadOption> options, long lengthMs) {
+                                List<DownloadOption> options, long lengthMs, boolean toGallery) {
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context, R.style.MobileCastCodeDialog);
         View content = LayoutInflater.from(builder.getContext()).inflate(R.layout.dialog_mobile_download_part, null);
         TextInputLayout endLayout = content.findViewById(R.id.download_part_end_layout);
@@ -336,7 +367,7 @@ public final class DownloadPicker {
                     return;
                 }
                 alert.dismiss();
-                showOptions(context, video, title, author, thumb, options, lengthMs, startMs, endMs);
+                showOptions(context, video, title, author, thumb, options, lengthMs, startMs, endMs, toGallery);
             });
             end.setOnEditorActionListener((v, actionId, event) -> next.performClick());
         });
@@ -366,13 +397,13 @@ public final class DownloadPicker {
     }
 
     private static void start(Context context, Video video, String title, String author, String thumb,
-                              DownloadOption option, boolean alreadyHere, boolean song) {
-        start(context, video, title, author, thumb, option, alreadyHere, 0, 0, option.totalBytes, song);
+                              DownloadOption option, boolean alreadyHere, boolean song, boolean toGallery) {
+        start(context, video, title, author, thumb, option, alreadyHere, 0, 0, option.totalBytes, song, toGallery);
     }
 
     private static void start(Context context, Video video, String title, String author, String thumb,
                               DownloadOption option, boolean alreadyHere, long clipStartMs, long clipEndMs,
-                              long bytes, boolean song) {
+                              long bytes, boolean song, boolean toGallery) {
         if (song) { // MEETUNE: a song only says where it will be; MeeTune's Library has its Downloads
             if (alreadyHere) {
                 MobileSnackbar.show(context, R.string.meetune_download_already_here);
@@ -381,6 +412,7 @@ public final class DownloadPicker {
             DownloadItem item = DownloadItem.create(video.videoId, title != null ? title : video.videoId,
                     author, thumb, option);
             item.song = true;
+            item.destination = DownloadItem.DEST_APP;
             MobileDownloadService.enqueue(context, item);
             DownloadDescription.save(context, video.videoId, sDescription);
             MobileSnackbar.show(context, AutoDownload.mustWait(context)
@@ -399,6 +431,7 @@ public final class DownloadPicker {
                 author, thumb, option);
         item.clipStartMs = clipStartMs;
         item.clipEndMs = clipEndMs;
+        item.destination = toGallery ? DownloadItem.DEST_GALLERY : DownloadItem.DEST_APP;
         MobileDownloadService.enqueue(context, item);
         DownloadDescription.save(context, video.videoId, sDescription);
         if (clipEndMs <= clipStartMs && !option.isAudioOnly()) { // a part's times wouldn't match the track

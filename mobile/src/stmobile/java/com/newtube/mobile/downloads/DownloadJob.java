@@ -543,7 +543,8 @@ public final class DownloadJob {
                         + DownloadOptions.clipLabel(mItem.clipStartMs, mItem.clipEndMs).replace(':', '.') + ")"
                         : mItem.title, mItem.videoId,
                 mp3Kbps > 0 ? "mp3" : mItem.isAudioOnly() ? "m4a" : webm ? "webm" : "mp4");
-        DownloadStorage.Target target = mStorage.create(fileName, mItem.isAudioOnly(), mimeOf(fileName));
+        boolean toGallery = mItem.destination == DownloadItem.DEST_GALLERY;
+        DownloadStorage.Target target = mStorage.create(fileName, mItem.isAudioOnly(), mimeOf(fileName), toGallery);
         MediaMuxer muxer = null;
         try {
             long durationMs = mp3Kbps > 0 ? mp3(audioPart, mp3Kbps, target) : fastJoin(videoPart, audioPart, webm, target);

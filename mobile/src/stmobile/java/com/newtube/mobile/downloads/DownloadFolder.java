@@ -36,15 +36,15 @@ public final class DownloadFolder {
     }
 
     /**
-     * MEETUBE(#353): off keeps new downloads in MeeTube's own storage, out of the gallery and the
-     * file managers (the official app's choice); on (the default) they go to the folders below.
+     * TubePrime: off by default so regular & Smart Offline downloads stay inside the app, hidden
+     * from Gallery and file managers. Turn on only if you want every normal download in Gallery.
      */
     public static boolean inGallery(Context context) {
-        return prefs(context).getBoolean("in_gallery", true);
+        return prefs(context).getBoolean("save_in_gallery_v2", false);
     }
 
     public static void setInGallery(Context context, boolean on) {
-        prefs(context).edit().putBoolean("in_gallery", on).apply();
+        prefs(context).edit().putBoolean("save_in_gallery_v2", on).apply();
     }
 
     /** MEETUBE(issue #556): an audio file carries its cover, title and artist. On by default. */

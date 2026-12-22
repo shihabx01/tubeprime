@@ -44,8 +44,15 @@ public final class DownloadItem {
     /** A part of the video only (issue #241): start and end in ms; both 0 = the whole video. */
     public volatile long clipStartMs;
     public volatile long clipEndMs;
+    /** Saved privately inside TubePrime (hidden from Gallery & file managers). Default for all downloads & Smart Offline. */
+    public static final int DEST_APP = 0;
+    /** Saved publicly in Phone Gallery / Movies/TubePrime (or chosen custom folder). */
+    public static final int DEST_GALLERY = 1;
+
     /** MEETUNE: downloaded from MeeTune: listed on its Library's Downloads, not on MeeTube's. */
     public volatile boolean song;
+    /** Per-item storage destination: {@link #DEST_APP} (default) or {@link #DEST_GALLERY}. */
+    public volatile int destination = DEST_APP;
 
     public volatile int state = STATE_QUEUED;
     public volatile long bytesDone;
@@ -199,6 +206,7 @@ public final class DownloadItem {
         json.put("durationMs", durationMs);
         json.putOpt("error", error);
         if (song) json.put("song", true);
+        if (destination != DEST_APP) json.put("dest", destination);
         return json;
     }
 
@@ -220,6 +228,7 @@ public final class DownloadItem {
         item.durationMs = json.optLong("durationMs", 0);
         item.error = optString(json, "error");
         item.song = json.optBoolean("song", false);
+        item.destination = json.optInt("dest", DEST_APP);
         return item;
     }
 
