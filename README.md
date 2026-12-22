@@ -33,11 +33,6 @@ An open-source Android client for **YouTube & YouTube Music** combining the poli
 
 </div>
 
-<br />
-
-> [!NOTE]
-> **Unofficial Open-Source Client:** TubePrime is an independent fork licensed under **GNU GPL v3.0** and is **not affiliated with, endorsed by, or connected to Google or YouTube**. Package ID: `com.tubeprime.app` (installs cleanly alongside official YouTube).
-
 ---
 
 ## ✨ Features
@@ -121,6 +116,8 @@ TubePrime is licensed under the **GNU General Public License v3.0** — see [LIC
 
 - **Upstream Base:** Forked from [yashoncode/meetube](https://github.com/yashoncode/meetube) (GPL-3.0), which builds on **NewTube** and **SmartTube** (`SharedModules` & `MediaServiceCore`).
 - **Feature Inspiration:** Local on-device taste engine, topic/channel filters, and curated theme presets inspired by [Flow-Tube/Flow](https://github.com/Flow-Tube/Flow) (GPL-3.0).
+
+<sub>TubePrime is an independent open-source project (package ID <code>com.tubeprime.app</code>) and is not affiliated with or endorsed by Google or YouTube.</sub>
 
 ---
 
