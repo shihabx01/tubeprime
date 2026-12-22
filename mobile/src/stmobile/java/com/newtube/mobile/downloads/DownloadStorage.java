@@ -34,7 +34,7 @@ import java.io.IOException;
  */
 final class DownloadStorage {
     private static final String TAG = "DownloadStorage";
-    private static final String FOLDER = "MeeTube";
+    private static final String FOLDER = "TubePrime";
 
     /** An output the muxer can write to, plus what is needed to finish or abandon it. */
     static final class Target {
@@ -56,7 +56,11 @@ final class DownloadStorage {
     }
 
     Target create(String fileName, boolean audioOnly, String mime) throws IOException {
-        if (!DownloadFolder.inGallery(mContext)) { // MEETUBE(#353): MeeTube's own storage, no folder
+        return create(fileName, audioOnly, mime, DownloadFolder.inGallery(mContext));
+    }
+
+    Target create(String fileName, boolean audioOnly, String mime, boolean toGallery) throws IOException {
+        if (!toGallery) { // TubePrime: keep inside app storage, hidden from Gallery & file managers
             File dir = privateDir(audioOnly);
             if (dir == null) {
                 throw new IOException("no app storage");
@@ -308,7 +312,7 @@ final class DownloadStorage {
         return dir.isDirectory() ? dir : null;
     }
 
-    /** A file kept in MeeTube's own storage (the gallery switch off): no folder to open. */
+    /** A file kept in TubePrime's own storage (hidden from Gallery): no folder to open. */
     boolean isPrivate(@Nullable String uriString) {
         Uri uri = uriString != null ? Uri.parse(uriString) : null;
         if (uri == null || !ContentResolver.SCHEME_FILE.equals(uri.getScheme()) || uri.getPath() == null) {
@@ -317,6 +321,46 @@ final class DownloadStorage {
         File external = mContext.getExternalFilesDir(null);
         return uri.getPath().startsWith(mContext.getFilesDir().getAbsolutePath())
                 || external != null && uri.getPath().startsWith(external.getAbsolutePath());
+    }
+
+    /**
+     * Copies a completed private in-app download (including Smart Offline items) into Phone Gallery
+     * (Movies/TubePrime or Music/TubePrime, or the user's chosen folder) without re-downloading.
+     */
+    boolean exportToGallery(@Nullable DownloadItem item) {
+        if (item == null || item.outputUri == null || !isPrivate(item.outputUri)) {
+            return false;
+        }
+        Uri srcUri = Uri.parse(item.outputUri);
+        File srcFile = srcUri.getPath() != null ? new File(srcUri.getPath()) : null;
+        if (srcFile == null || !srcFile.isFile()) {
+            return false;
+        }
+        String fileName = item.fileName != null && !item.fileName.isEmpty() ? item.fileName : srcFile.getName();
+        String mime = DownloadJob.mimeOf(fileName);
+        Target target = null;
+        try {
+            target = create(fileName, item.isAudioOnly(), mime, true);
+            try (java.io.InputStream in = new java.io.FileInputStream(srcFile);
+                 java.io.OutputStream out = target.pfd != null
+                         ? new java.io.FileOutputStream(target.pfd.getFileDescriptor())
+                         : new java.io.FileOutputStream(target.file)) {
+                byte[] buf = new byte[64 * 1024];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    out.write(buf, 0, n);
+                }
+                out.flush();
+            }
+            commit(target);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            Log.w(TAG, "exportToGallery failed: " + e);
+            if (target != null) {
+                abandon(target);
+            }
+            return false;
+        }
     }
 
     @Nullable
