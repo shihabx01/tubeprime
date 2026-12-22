@@ -151,7 +151,7 @@ public final class AppPages {
         }
         rows.add(themeStudio.bind(
                 () -> com.newtube.mobile.ui.common.PrimeThemes.current(context),
-                preset -> com.newtube.mobile.ui.common.PrimeThemes.apply(context, preset)));
+                preset -> com.newtube.mobile.ui.common.PrimeThemes.apply(context, preset)).needsRestart());
 
         // MEETUBE(youtube mode): square video cards and the bottom bar docked flat, frosted.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_youtube_mode),
