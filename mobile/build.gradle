@@ -321,8 +321,8 @@ android {
             applicationId "com.tubeprime.app"
             minSdk = 24 // media3 1.10.x floor is 23; 24 = project-wide minimum
             targetSdk = project.ext.targetSdkVersion
-            versionCode 10000
-            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "1.0.0 Prime"
+            versionCode project.hasProperty('tubeprimeVersionCode') ? project.property('tubeprimeVersionCode').toInteger() : 10008
+            versionName project.hasProperty('tubeprimeVersionName') ? "${project.property('tubeprimeVersionName')} Prime" : (project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "1.0.8 Prime")
         }
     }
 }

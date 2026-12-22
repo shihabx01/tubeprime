@@ -8,6 +8,7 @@ on:
       - "mobile/**"
       - "common/**"
       - "sabr-media3/**"
+      - "tools/update_manifest.py"
       - "build.gradle"
       - "settings.gradle"
       - ".github/workflows/build-apk.yml"
@@ -25,6 +26,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 20
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -33,47 +35,64 @@ jobs:
           distribution: temurin
           cache: gradle
 
-      - name: Configure release signing keystore
+      - name: Resolve monotonic release version
+        id: ver
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            VERSION="${TAG#v}"
+            IFS='.' read -r MAJ MIN PAT <<< "$VERSION"
+            VERSION_CODE=$(( MAJ * 10000 + MIN * 100 + PAT ))
+          else
+            PATCH="${GITHUB_RUN_NUMBER}"
+            VERSION="1.0.${PATCH}"
+            TAG="v${VERSION}"
+            VERSION_CODE=$(( 10000 + PATCH ))
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "Building TubePrime $VERSION (versionCode=$VERSION_CODE, tag=$TAG)"
+
+      - name: Configure permanent release signing keystore
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
           KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
           ALIAS: ${{ secrets.ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -n "$SIGNING_KEY" ]; then
-            echo "$SIGNING_KEY" | base64 --decode > "$RUNNER_TEMP/release.jks"
-            STORE_PASS="$KEY_STORE_PASSWORD"
-            KEY_ALIAS="$ALIAS"
-            KEY_PASS="$KEY_PASSWORD"
-          else
-            keytool -genkeypair -v \
-              -keystore "$RUNNER_TEMP/release.jks" \
-              -alias tubeprime \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass tubeprime -keypass tubeprime \
-              -dname "CN=TubePrime, O=Shihab Mahmud, C=BD"
-            STORE_PASS="tubeprime"
-            KEY_ALIAS="tubeprime"
-            KEY_PASS="tubeprime"
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::error::SIGNING_KEY secret is missing — refusing to build with a disposable key that breaks in-place updates."
+            exit 1
           fi
+          echo "$SIGNING_KEY" | base64 --decode > "$RUNNER_TEMP/release.jks"
           cat > keystore.properties <<EOF
           storeFile=$RUNNER_TEMP/release.jks
-          storePassword=$STORE_PASS
-          keyAlias=$KEY_ALIAS
-          keyPassword=$KEY_PASS
+          storePassword=$KEY_STORE_PASSWORD
+          keyAlias=$ALIAS
+          keyPassword=$KEY_PASSWORD
           EOF
 
       - name: Build signed release APKs
         run: |
           chmod +x gradlew
-          ./gradlew :mobile:assembleStmobileRelease
+          ./gradlew :mobile:assembleStmobileRelease \
+            -PtubeprimeVersionCode="${{ steps.ver.outputs.version_code }}" \
+            -PtubeprimeVersionName="${{ steps.ver.outputs.version }}"
 
-      - name: Collect & verify signed APKs
+      - name: Collect, verify APKs & generate tubeprime.json
         run: |
           mkdir -p dist
-          cp mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_*_arm64-v8a.apk dist/
-          cp mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_*_universal.apk dist/
+          VERSION="${{ steps.ver.outputs.version }}"
+          TAG="${{ steps.ver.outputs.tag }}"
+          VERSION_CODE="${{ steps.ver.outputs.version_code }}"
+          cp "mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_${VERSION}_arm64-v8a.apk" dist/
+          if [ -f "mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_${VERSION}_armeabi-v7a.apk" ]; then
+            cp "mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_${VERSION}_armeabi-v7a.apk" dist/
+          fi
+          cp "mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_${VERSION}_universal.apk" dist/
           ls -lh dist/
+
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
           echo "Using apksigner: $APKSIGNER"
           for apk in dist/*.apk; do
@@ -81,29 +100,53 @@ jobs:
             "$APKSIGNER" verify --verbose "$apk"
           done
 
+          git log -n 6 --pretty=format:"%s" > release_notes.txt
+          python3 tools/update_manifest.py \
+            --tag "$TAG" \
+            --version-code "$VERSION_CODE" \
+            --dist dist \
+            --out dist/tubeprime.json \
+            --notes-file release_notes.txt \
+            --no-translate
+          cat dist/tubeprime.json
+
       - name: Upload APK build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: tubeprime-signed-apks
-          path: dist/*.apk
+          name: tubeprime-signed-apks-${{ steps.ver.outputs.version }}
+          path: dist/*
 
-      - name: Publish to v1.0.0 Release
+      - name: Publish Latest GitHub Release (APKs + tubeprime.json)
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          VERSION: ${{ steps.ver.outputs.version }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release upload v1.0.0 dist/*.apk --clobber
+          {
+            echo "### ✨ What's New in TubePrime ${VERSION}"
+            echo ""
+            sed 's/^/- /' release_notes.txt
+            echo ""
+            echo "### ⬇️ Download"
+            echo ""
+            echo "| Variant | Best For |"
+            echo "| :--- | :--- |"
+            echo "| **\`TubePrime_${VERSION}_arm64-v8a.apk\`** | Most modern Android phones (smaller download) |"
+            if [ -f "dist/TubePrime_${VERSION}_armeabi-v7a.apk" ]; then
+              echo "| **\`TubePrime_${VERSION}_armeabi-v7a.apk\`** | Older 32-bit Android phones |"
+            fi
+            echo "| **\`TubePrime_${VERSION}_universal.apk\`** | Any Android 7.0+ phone or tablet |"
+            echo ""
+            echo "> **In-App Updates:** Already installed a permanent-signed TubePrime build? Open **Settings → Check for updates** (or **You** tab) to update in 1 click without uninstalling."
+          } > release_body.md
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+            gh release edit "$TAG" --latest --notes-file release_body.md
           else
-            gh release create v1.0.0 dist/*.apk \
-              --title "TubePrime v1.0.0 Prime" \
-              --notes "**Liquid Glass meets on-device feed control — YouTube & YouTube Music in one Android app.**
-
-          ### ✨ Highlights
-          - **MeeTube Core:** Liquid Glass UI, optional Google Sign-In, 1-tap Video/Music mode, 4K downloads, SponsorBlock, DeArrow, synced lyrics, AI Karaoke & background play
-          - **PrimeFlow (Flow-inspired):** 100% on-device local taste ranking, channel & keyword/topic blocker, Home livestream filter, and inspectable taste profile (\`Settings → PrimeFlow\`)
-          - **TubePrime Theme Studio:** 9 curated one-tap themes combining AMOLED, Liquid Glass, Mist, and Flow palettes (\`Settings → Customization → Theme and colours\`)
-          - **Signed APKs:** Choose \`arm64-v8a\` for modern phones (smaller) or \`universal\` for any Android 7.0+ device
-
-          > [!NOTE]
-          > Unofficial open-source client (GPL-3.0), not affiliated with Google or YouTube. Built on [yashoncode/meetube](https://github.com/yashoncode/meetube) with features inspired by [Flow-Tube/Flow](https://github.com/Flow-Tube/Flow)."
+            gh release create "$TAG" dist/* \
+              --latest \
+              --target "$GITHUB_SHA" \
+              --title "TubePrime v${VERSION} Prime" \
+              --notes-file release_body.md
           fi

@@ -218,6 +218,12 @@ public final class SettingsPages {
                 ? R.string.mobile_settings_battery_light : R.string.mobile_settings_battery_keep)));
         rows.add(SettingsRow.page(R.drawable.ic_settings_advanced, context.getString(R.string.mobile_settings_advanced),
                 context.getString(R.string.mobile_settings_advanced_summary), ADVANCED));
+        if (!AppUpdatePresenter.isInAppUpdatesDisabled()) {
+            rows.add(icon(R.drawable.ic_mobile_update, SettingsRow.action(
+                    context.getString(R.string.check_for_updates),
+                    versionLine(context),
+                    page -> AppUpdatePresenter.instance(page.requireContext()).start(true))));
+        }
         rows.add(SettingsRow.page(R.drawable.ic_settings_about, context.getString(R.string.mobile_settings_about),
                 versionLine(context), ABOUT));
         // Install on TV lives in About. MEETUNE: the foot of the page switches to MeeTune.
