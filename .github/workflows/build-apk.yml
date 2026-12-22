@@ -1,0 +1,109 @@
+name: Android APK Build & Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mobile/**"
+      - "common/**"
+      - "sabr-media3/**"
+      - "build.gradle"
+      - "settings.gradle"
+      - ".github/workflows/build-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Signed TubePrime APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: temurin
+          cache: gradle
+
+      - name: Configure release signing keystore
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$SIGNING_KEY" ]; then
+            echo "$SIGNING_KEY" | base64 --decode > "$RUNNER_TEMP/release.jks"
+            STORE_PASS="$KEY_STORE_PASSWORD"
+            KEY_ALIAS="$ALIAS"
+            KEY_PASS="$KEY_PASSWORD"
+          else
+            keytool -genkeypair -v \
+              -keystore "$RUNNER_TEMP/release.jks" \
+              -alias tubeprime \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass tubeprime -keypass tubeprime \
+              -dname "CN=TubePrime, O=Shihab Mahmud, C=BD"
+            STORE_PASS="tubeprime"
+            KEY_ALIAS="tubeprime"
+            KEY_PASS="tubeprime"
+          fi
+          cat > keystore.properties <<EOF
+          storeFile=$RUNNER_TEMP/release.jks
+          storePassword=$STORE_PASS
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASS
+          EOF
+
+      - name: Build signed release APKs
+        run: |
+          chmod +x gradlew
+          ./gradlew :mobile:assembleStmobileRelease
+
+      - name: Collect & verify signed APKs
+        run: |
+          mkdir -p dist
+          cp mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_*_arm64-v8a.apk dist/
+          cp mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_*_universal.apk dist/
+          ls -lh dist/
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          echo "Using apksigner: $APKSIGNER"
+          for apk in dist/*.apk; do
+            echo "Verifying $apk ..."
+            "$APKSIGNER" verify --verbose "$apk"
+          done
+
+      - name: Upload APK build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tubeprime-signed-apks
+          path: dist/*.apk
+
+      - name: Publish to v1.0.0 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 dist/*.apk --clobber
+          else
+            gh release create v1.0.0 dist/*.apk \
+              --title "TubePrime v1.0.0 Prime" \
+              --notes "**Liquid Glass meets on-device feed control — YouTube & YouTube Music in one Android app.**
+
+          ### ✨ Highlights
+          - **MeeTube Core:** Liquid Glass UI, optional Google Sign-In, 1-tap Video/Music mode, 4K downloads, SponsorBlock, DeArrow, synced lyrics, AI Karaoke & background play
+          - **PrimeFlow (Flow-inspired):** 100% on-device local taste ranking, channel & keyword/topic blocker, Home livestream filter, and inspectable taste profile (\`Settings → PrimeFlow\`)
+          - **TubePrime Theme Studio:** 9 curated one-tap themes combining AMOLED, Liquid Glass, Mist, and Flow palettes (\`Settings → Customization → Theme and colours\`)
+          - **Signed APKs:** Choose \`arm64-v8a\` for modern phones (smaller) or \`universal\` for any Android 7.0+ device
+
+          > [!NOTE]
+          > Unofficial open-source client (GPL-3.0), not affiliated with Google or YouTube. Built on [yashoncode/meetube](https://github.com/yashoncode/meetube) with features inspired by [Flow-Tube/Flow](https://github.com/Flow-Tube/Flow)."
+          fi

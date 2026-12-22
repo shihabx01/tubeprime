@@ -1,0 +1,131 @@
+<div align="center">
+
+<br />
+
+<img src="assets/tubeprime-logo-rounded.png" alt="TubePrime" width="128" height="128" />
+
+# TubePrime
+
+### Liquid Glass UI meets On-Device Feed Control.
+
+An open-source Android client for **YouTube & YouTube Music** combining the polish of **MeeTube** with **Flow-inspired** on-device personalization and theme presets — free, ad-free, and GPL-3.0.
+
+<br />
+
+[![Download APK (ARM64)](https://img.shields.io/badge/Download-Android_ARM64_APK-dc2626?style=for-the-badge&logo=android&logoColor=white)](https://github.com/shihabx01/tubeprime/releases/latest)
+&nbsp;
+[![All Releases](https://img.shields.io/github/v/release/shihabx01/tubeprime?style=for-the-badge&color=2563eb&label=Release)](https://github.com/shihabx01/tubeprime/releases)
+
+<br />
+
+[![Android APK Build](https://github.com/shihabx01/tubeprime/actions/workflows/build-apk.yml/badge.svg)](https://github.com/shihabx01/tubeprime/actions/workflows/build-apk.yml)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-10b981?style=flat-square)](LICENSE)
+[![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-16a34a?style=flat-square)](https://github.com/shihabx01/tubeprime/releases)
+[![Stars](https://img.shields.io/github/stars/shihabx01/tubeprime?style=social)](https://github.com/shihabx01/tubeprime/stargazers)
+
+<p>
+  <a href="#-features">Features</a> ·
+  <a href="#-primeflow--theme-studio">PrimeFlow &amp; Themes</a> ·
+  <a href="#%EF%B8%8F-download">Download</a> ·
+  <a href="#%EF%B8%8F-building-from-source">Build</a> ·
+  <a href="#-credits--license">Credits</a>
+</p>
+
+</div>
+
+<br />
+
+> [!NOTE]
+> **Unofficial Open-Source Client:** TubePrime is an independent fork licensed under **GNU GPL v3.0** and is **not affiliated with, endorsed by, or connected to Google or YouTube**. Package ID: `com.tubeprime.app` (installs cleanly alongside official YouTube).
+
+---
+
+## ✨ Features
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <h3>🧊 Liquid Glass + Music</h3>
+      Translucent glass navigation, frosted sheets, and a 1-tap switch between YouTube Videos and Music mode with synced lyrics &amp; AI Karaoke.
+    </td>
+    <td align="center" width="33%">
+      <h3>🧠 PrimeFlow Local Engine</h3>
+      Flow-inspired 100% on-device taste ranking plus channel, keyword/topic, and Home livestream blockers — inspectable and clearable anytime.
+    </td>
+    <td align="center" width="33%">
+      <h3>🎨 Theme Studio</h3>
+      9 curated one-tap presets (Crimson Glass, Flow Midnight Ocean, AMOLED Pure Black, Emerald Flow, Violet Nebula, Light Glass, and more).
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <h3>🔑 Optional Google Sign-In</h3>
+      Use completely signed out or sign in via Google OAuth device-code flow to sync your subscriptions, playlists, and watch history.
+    </td>
+    <td align="center" width="33%">
+      <h3>⚡ Ad-Free &amp; SponsorBlock</h3>
+      Built-in SponsorBlock, DeArrow titles/thumbnails, Return YouTube Dislike, background play, PiP, and zero analytics or trackers.
+    </td>
+    <td align="center" width="33%">
+      <h3>📥 4K Downloads &amp; Media3</h3>
+      Modern AndroidX Media3 playback with SABR support, gesture controls, equalizer, and offline video/audio downloads.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🧠 PrimeFlow & Theme Studio
+
+### PrimeFlow (`Settings → PrimeFlow`)
+Inspired by **Flow's FlowNeuro & Content Preferences**, built directly on-device with zero telemetry:
+- **Local Taste Ranking:** Learns your watched channels and title keywords privately on-device and gently boosts relevant videos on Home.
+- **Channel & Keyword Blocker:** Hide noisy channels or comma-separated topics (`brainrot, prank, reaction`) across Home, Feeds, and Search.
+- **Hide Live Streams on Home:** Keep active livestreams out of your main Home feed.
+- **Full Transparency:** Inspect your learned local channels & topics anytime or wipe them in one tap.
+
+### Theme Studio (`Settings → Customization → Theme and colours`)
+Switch your entire visual vibe in **one tap** (Theme + Accent + Glass Sheet + Nav Bar):
+- **TubePrime Crimson Glass** · **Flow Midnight Ocean** · **AMOLED Pure Black** · **Emerald Flow** · **Violet Nebula** · **Sunset Glow** · **Sakura Mist** · **Crisp Light Glass** · **Clean YouTube Classic**
+
+---
+
+## ⬇️ Download
+
+Download the latest signed APK from [**Releases**](https://github.com/shihabx01/tubeprime/releases/latest):
+
+| Variant | Best For |
+| :--- | :--- |
+| **`TubePrime_*_arm64-v8a.apk`** | Most modern Android phones (smaller download) |
+| **`TubePrime_*_universal.apk`** | Any Android 7.0+ phone or tablet |
+
+---
+
+## 🛠️ Building from Source
+
+Requires **JDK 21** and the **Android SDK** (Gradle handles dependencies automatically):
+
+```bash
+git clone --recurse-submodules https://github.com/shihabx01/tubeprime.git
+cd tubeprime
+./gradlew :mobile:assembleStmobileRelease
+```
+
+---
+
+## 🙏 Credits & License
+
+TubePrime is licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
+
+- **Upstream Base:** Forked from [yashoncode/meetube](https://github.com/yashoncode/meetube) (GPL-3.0), which builds on **NewTube** and **SmartTube** (`SharedModules` & `MediaServiceCore`).
+- **Feature Inspiration:** Local on-device taste engine, topic/channel filters, and curated theme presets inspired by [Flow-Tube/Flow](https://github.com/Flow-Tube/Flow) (GPL-3.0).
+
+---
+
+<div align="center">
+
+⭐ **Enjoying TubePrime? Drop a star on GitHub!**
+
+Maintained by **[Shihab Mahmud](https://github.com/shihabx01)** 🇧🇩
+
+</div>
