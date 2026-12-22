@@ -143,7 +143,6 @@
     <!-- Comments panel (under the video: CommentsPanel) -->
     <string name="mobile_comments_entry">Bình luận</string>
     <string name="mobile_settings_card_style">Kiểu thẻ</string>
-    <string name="mobile_you_support">Ủng hộ MeeTube</string>
     <string name="mobile_card_style_plain">Tối giản</string>
     <string name="mobile_card_style_plain_desc">Kính mờ nhẹ trên nền đen với viền kính, không có màu nhấn</string>
     <string name="mobile_card_style_minimal">MeeTube tối giản</string>
@@ -659,7 +658,6 @@
     <string name="mobile_update_notify_channel_desc">Thông báo khi có phiên bản MeeTube mới</string>
     <string name="mobile_update_notify_title">Có bản cập nhật mới ✨</string>
     <string name="mobile_update_notify_text">MeeTube %1$s đã ra mắt. Chạm để xem có gì mới</string>
-    <string name="mobile_update_notify_love">Được tạo nên bằng tất cả tâm huyết và vài đêm thức trắng. Nếu MeeTube giúp ngày của bạn vui hơn một chút, một ly cà phê ☕ sẽ tiếp thêm động lực cho tụi mình. Không ép buộc đâu nhé ❤️</string>
     <!-- NEWTUBE(theme): Settings > User interface > Theme. -->
     <string name="mobile_theme">Giao diện</string>
     <string name="mobile_theme_system">Theo hệ thống</string>
@@ -679,7 +677,6 @@
     <string name="mobile_about_share_short">Chia sẻ</string>
     <string name="mobile_about_log_short">Gửi nhật ký</string>
     <string name="mobile_about_creator">Nhà phát triển</string>
-    <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> meetube --thank-you<br><font color="#E6EDF3">&#160;&#160;quảng cáo: 0 | tài trợ: đã bỏ qua</font><br><font color="#8B949E">// code lúc 3h sáng bằng caffeine nguyên chất<br>// tiếp thêm ly nữa? hoàn toàn tùy tâm :)</font>]]></string>
     <string name="mobile_stats_today">Hôm nay</string>
     <string name="mobile_stats_hero_label">trong MeeTube hôm nay</string>
     <string name="mobile_stats_videos">Video</string>

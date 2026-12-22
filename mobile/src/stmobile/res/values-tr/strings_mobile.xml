@@ -187,7 +187,6 @@
     <!-- Comments panel (under the video: CommentsPanel) -->
     <string name="mobile_comments_entry">Yorumlar</string>
     <string name="mobile_settings_card_style">Kart stili</string>
-    <string name="mobile_you_support">MeeTube’u destekle</string>
     <string name="mobile_card_style_plain">Sade</string>
     <string name="mobile_card_style_plain_desc">Siyah zemin üzerinde cam kenarlık ve belli belirsiz bir cam efekti</string>
     <string name="mobile_card_style_minimal">Sade MeeTube</string>
@@ -751,7 +750,6 @@
     <string name="mobile_update_notify_channel_desc">Yeni bir MeeTube sürümü yayımlandığında</string>
     <string name="mobile_update_notify_title">Yeni güncelleme var ✨</string>
     <string name="mobile_update_notify_text">MeeTube %1$s çıktı. Yenilikleri görmek için dokunun</string>
-    <string name="mobile_update_notify_love">Sevgiyle ve birkaç uykusuz geceyle geliştirildi. MeeTube gününüzü biraz güzelleştiriyorsa bir kahve ☕ bu işin sürmesine yardımcı olur. Tabii tamamen size kalmış ❤️</string>
     <!-- NEWTUBE(theme): Settings > User interface > Theme. -->
     <string name="mobile_theme">Tema</string>
     <string name="mobile_theme_system">Sistem varsayılanı</string>
@@ -788,7 +786,6 @@
     <string name="mobile_report_copied">Rapor kopyalandı</string>
     <string name="mobile_report_no_browser">GitHub’ı açacak bir tarayıcı bulunamadı</string>
     <string name="mobile_about_creator">Geliştirici</string>
-    <string name="mobile_about_coffee_note">&lt;font color=\"#FF5F56\"&gt;●&lt;/font&gt; &lt;font color=\"#FFBD2E\"&gt;●&lt;/font&gt; &lt;font color=\"#27C93F\"&gt;●&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font color=\"#4ADE80\"&gt;$&lt;/font&gt; meetube --thank-you&lt;br&gt;&lt;font color=\"#E6EDF3\"&gt;&amp;#160;&amp;#160;reklam: 0 | sponsorlar: atlandı&lt;/font&gt;&lt;br&gt;&lt;font color=\"#8B949E\"&gt;// sabahın üçünde kahveyle kodlandı&lt;br&gt;// bir kahve daha? karar sizin :)&lt;/font&gt;</string>
     <string name="mobile_stats_today">Bugün</string>
     <string name="mobile_stats_hero_label">bugün MeeTube’da</string>
     <string name="mobile_stats_videos">Videolar</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(coffee): the theme supplies the sheet surface; every cup fits on short screens. -->
+<!-- TubePrime: Support / Sponsor sheet with Binance Pay QR and maintainer links. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/coffee_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -23,6 +22,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
             android:padding="20dp">
 
@@ -41,155 +41,106 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/mobile_settings_coffee_subtitle"
                 android:textColor="@color/mobile_color_on_surface_secondary"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
+
+            <ImageView
+                android:id="@+id/coffee_qr"
+                android:layout_width="220dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:adjustViewBounds="true"
+                android:background="@color/mobile_color_qr_bg"
+                android:contentDescription="@string/mobile_settings_coffee_qr"
+                android:scaleType="fitCenter"
+                android:src="@drawable/about_binance_qr" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="@string/mobile_settings_coffee_author"
+                android:textColor="@color/mobile_color_on_surface"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="14dp"
                 android:orientation="horizontal">
 
                 <LinearLayout
-                    android:id="@+id/coffee_india"
+                    android:id="@+id/coffee_github"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginEnd="6dp"
-                    android:minHeight="120dp"
+                    android:layout_weight="1"
                     android:background="@drawable/bg_glass_card"
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
                     android:gravity="center"
+                    android:minHeight="76dp"
                     android:orientation="vertical"
                     android:padding="12dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:importantForAccessibility="no"
-                        android:text="@string/mobile_settings_coffee_india_emoji"
-                        android:textSize="32sp" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/mobile_settings_coffee_india"
+                        android:text="@string/mobile_settings_coffee_github"
                         android:textColor="@color/mobile_color_on_surface"
-                        android:textSize="17sp"
+                        android:textSize="15sp"
                         android:textStyle="bold" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:gravity="center"
-                        android:text="@string/mobile_settings_coffee_india_summary"
+                        android:text="@string/mobile_settings_coffee_github_handle"
                         android:textColor="@color/mobile_color_on_surface_secondary"
                         android:textSize="12sp" />
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/coffee_elsewhere"
+                    android:id="@+id/coffee_facebook"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="6dp"
-                    android:minHeight="120dp"
+                    android:layout_weight="1"
                     android:background="@drawable/bg_glass_card"
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
                     android:gravity="center"
+                    android:minHeight="76dp"
                     android:orientation="vertical"
                     android:padding="12dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:importantForAccessibility="no"
-                        android:text="@string/mobile_settings_coffee_elsewhere_emoji"
-                        android:textSize="32sp" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/mobile_settings_coffee_elsewhere"
+                        android:text="@string/mobile_settings_coffee_facebook"
                         android:textColor="@color/mobile_color_on_surface"
-                        android:textSize="17sp"
+                        android:textSize="15sp"
                         android:textStyle="bold" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:gravity="center"
-                        android:text="@string/mobile_settings_coffee_elsewhere_summary"
+                        android:text="@string/mobile_settings_coffee_facebook_handle"
                         android:textColor="@color/mobile_color_on_surface_secondary"
                         android:textSize="12sp" />
                 </LinearLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/coffee_india_panel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/mobile_settings_coffee_upi_label"
-                        android:textColor="@color/mobile_color_on_surface_secondary"
-                        android:textSize="12sp" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="@string/mobile_settings_coffee_upi_id"
-                        android:textColor="@color/mobile_color_on_surface"
-                        android:textSize="13sp"
-                        android:textIsSelectable="true" />
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/coffee_copy"
-                        style="@style/Widget.MaterialComponents.Button.TextButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:minWidth="48dp"
-                        android:minHeight="48dp"
-                        android:paddingHorizontal="8dp"
-                        android:text="@string/mobile_settings_coffee_copy"
-                        android:textAllCaps="false"
-                        android:textColor="@color/mobile_color_on_surface" />
-                </LinearLayout>
-
-                <ImageView
-                    android:id="@+id/coffee_qr"
-                    android:layout_width="160dp"
-                    android:layout_height="160dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@color/mobile_color_qr_bg"
-                    android:contentDescription="@string/mobile_settings_coffee_qr"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/about_upi_qr" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/mobile_settings_coffee_scan"
-                    android:textColor="@color/mobile_color_on_surface_secondary"
-                    android:textSize="12sp" />
             </LinearLayout>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="18dp"
                 android:gravity="center"
                 android:text="@string/mobile_settings_coffee_footer"
                 android:textColor="@color/mobile_color_on_surface_secondary"

@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest something MeeTube should do
+description: Suggest something TubePrime should do
 title: "[Feature]: "
 labels: [enhancement]
 
@@ -9,15 +9,14 @@ body:
     attributes:
       label: Which app?
       options:
-        - "MeeTube (phone or tablet)"
-        - "MeeTube TV"
+        - "TubePrime (phone or tablet)"
     validations:
       required: true
 
   - type: textarea
     id: what
     attributes:
-      label: What would you like MeeTube to do?
+      label: What would you like TubePrime to do?
       placeholder: "Add 'Not interested' to the menu on a video in Home"
     validations:
       required: true

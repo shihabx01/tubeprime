@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Questions and answers
-    url: https://github.com/yashoncode/meetube#readme
-    about: Sign-in, updates, safety and how MeeTube compares with other apps.
-  - name: Using SmartTube (not MeeTube TV)?
-    url: https://github.com/yuliskov/SmartTube/issues
-    about: MeeTube and MeeTube TV are separate apps. Please report SmartTube bugs in SmartTube's tracker.
+  - name: Questions & Overview
+    url: https://github.com/shihabx01/tubeprime#readme
+    about: Features, PrimeFlow, Theme Studio, downloads, and building from source.
+  - name: Support / Sponsor
+    url: https://github.com/shihabx01/tubeprime#-support--sponsor
+    about: Support TubePrime development via Binance Pay or connect with Shihab Mahmud.

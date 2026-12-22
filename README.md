@@ -28,6 +28,7 @@ An open-source Android client for **YouTube & YouTube Music** combining the poli
   <a href="#-primeflow--theme-studio">PrimeFlow &amp; Themes</a> ·
   <a href="#%EF%B8%8F-download">Download</a> ·
   <a href="#%EF%B8%8F-building-from-source">Build</a> ·
+  <a href="#-support--sponsor">Support</a> ·
   <a href="#-credits--license">Credits</a>
 </p>
 
@@ -110,6 +111,32 @@ cd tubeprime
 
 ---
 
+## 💛 Support / Sponsor
+
+If TubePrime makes your day better, you can support its development via **Binance Pay** — scan the QR code below with the Binance app. Every bit helps, and starring the repo is free and hugely appreciated!
+
+<div align="center">
+  <img src="assets/sponsor-binance.png" alt="Binance Pay QR code to support TubePrime" width="240" />
+</div>
+
+---
+
+## 👤 Maintainer
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/shihabx01">
+        <img src="https://github.com/shihabx01.png?size=96" width="76" alt="Shihab Mahmud" /><br />
+        <sub><b>Shihab Mahmud</b></sub>
+      </a><br />
+      <sub><a href="https://github.com/shihabx01">GitHub</a> · <a href="https://www.facebook.com/ShihabMahmud">Facebook</a></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 🙏 Credits & License
 
 TubePrime is licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
@@ -125,6 +152,8 @@ TubePrime is licensed under the **GNU General Public License v3.0** — see [LIC
 
 ⭐ **Enjoying TubePrime? Drop a star on GitHub!**
 
-Maintained by **[Shihab Mahmud](https://github.com/shihabx01)** 🇧🇩
+Made with ❤️ by **[Shihab Mahmud](https://github.com/shihabx01)** 🇧🇩
+
+[Releases](https://github.com/shihabx01/tubeprime/releases) · [Report a Bug](https://github.com/shihabx01/tubeprime/issues/new?template=1-bug_report.yml) · [Request a Feature](https://github.com/shihabx01/tubeprime/issues/new?template=2-feature-request.yml) · [Facebook](https://www.facebook.com/ShihabMahmud)
 
 </div>

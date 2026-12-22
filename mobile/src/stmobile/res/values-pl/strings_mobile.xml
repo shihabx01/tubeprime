@@ -117,7 +117,6 @@
     <string name="mobile_watch_share_at">Udostępnianie od %1$s</string>
     <string name="mobile_comments_entry">Komentarze</string>
     <string name="mobile_settings_card_style">Styl kart</string>
-    <string name="mobile_you_support">Wesprzyj MeeTube</string>
     <string name="mobile_card_style_plain">Minimalny</string>
     <string name="mobile_card_style_plain_desc">Delikatne szkło na czerni ze szklaną krawędzią, bez akcentu</string>
     <string name="mobile_card_style_minimal">MeeTube minimalny</string>
@@ -533,7 +532,6 @@
     <string name="mobile_update_notify_channel_desc">Gdy pojawi się nowa wersja MeeTube</string>
     <string name="mobile_update_notify_title">Dostępna nowa aktualizacja ✨</string>
     <string name="mobile_update_notify_text">MeeTube %1$s już jest. Dotknij, aby zobaczyć nowości</string>
-    <string name="mobile_update_notify_love">Zrobione z miłością i kilkoma nieprzespanymi nocami. Jeśli MeeTube choć trochę umila Ci dzień, kawa ☕ pomaga go rozwijać. Bez presji ❤️</string>
     <string name="mobile_theme">Motyw</string>
     <string name="mobile_theme_system">Domyślny systemowy</string>
     <string name="mobile_theme_light">Jasny</string>
@@ -686,7 +684,6 @@
     <string name="mobile_channel_bell_off_done">Koniec powiadomień z kanału %1$s</string>
     <string name="mobile_channel_bell_on_master_off">Powiadomienia o nowych filmach są wyłączone w Ustawieniach</string>
     <string name="mobile_channel_bell_turn_on">Włącz</string>
-    <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> meetube --thank-you<br><font color="#E6EDF3">&#160;&#160;reklamy: 0 | sponsorzy: pominięci</font><br><font color="#8B949E">// zbudowane o 3 w nocy na samej kofeinie<br>// dolewka? zupełnie opcjonalna :)</font>]]></string>
     <string-array name="mobile_greet_quotes">
         <item>„Sekretem sukcesu jest zacząć.”\nMark Twain</item>
         <item>„Dobrze zrobione jest lepsze niż dobrze powiedziane.”\nBenjamin Franklin</item>

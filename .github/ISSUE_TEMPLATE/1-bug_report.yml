@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in MeeTube doesn't work
+description: Something in TubePrime doesn't work
 title: "[Bug]: "
 labels: [bug]
 
@@ -7,15 +7,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting a MeeTube bug. This tracker is for the MeeTube phone app and MeeTube TV.
-        Bugs in SmartTube itself belong in [SmartTube's tracker](https://github.com/yuliskov/SmartTube/issues).
+        Thanks for reporting a TubePrime bug!
 
   - type: checkboxes
     id: checklist
     attributes:
       label: Checklist
       options:
-        - label: "I searched the [open and closed issues](https://github.com/yashoncode/meetube/issues?q=is%3Aissue) and this isn't there yet."
+        - label: "I searched the [open and closed issues](https://github.com/shihabx01/tubeprime/issues?q=is%3Aissue) and this isn't there yet."
           required: true
         - label: "This issue is about one bug."
           required: true
@@ -25,17 +24,16 @@ body:
     attributes:
       label: Which app?
       options:
-        - "MeeTube (phone or tablet)"
-        - "MeeTube TV"
+        - "TubePrime (phone or tablet)"
     validations:
       required: true
 
   - type: input
     id: app-version
     attributes:
-      label: MeeTube version
+      label: TubePrime version
       description: Settings → About.
-      placeholder: "1.10.2"
+      placeholder: "1.0.0"
     validations:
       required: true
 
