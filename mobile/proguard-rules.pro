@@ -67,3 +67,7 @@
 -dontwarn org.mozilla.javascript.**
 -dontwarn com.squareup.**
 -dontwarn dev.mobile.dadb.**
+-dontwarn com.sun.jna.**
+-dontwarn javax.naming.**
+-dontwarn lombok.**
+-dontwarn org.xbill.DNS.**
