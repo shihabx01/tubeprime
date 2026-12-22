@@ -196,7 +196,7 @@
     <!-- Comments panel (under the video: CommentsPanel) -->
     <string name="mobile_comments_entry">Comments</string>
     <string name="mobile_settings_card_style">Card style</string>
-    <string name="mobile_you_support">Support MeeTube</string>
+    <string name="mobile_you_support">Support TubePrime</string>
     <string name="mobile_card_style_plain">Minimal</string>
     <string name="mobile_card_style_plain_desc">Faint glass on black with a glass edge, no accent</string>
     <string name="mobile_card_style_minimal">MeeTube minimal</string>
@@ -768,10 +768,10 @@
     <string name="mobile_channel_bell_on_master_off">New-upload notifications are off in Settings</string>
     <string name="mobile_channel_bell_turn_on">Turn on</string>
     <string name="mobile_update_notify_channel">New versions</string>
-    <string name="mobile_update_notify_channel_desc">When a new MeeTube version is out</string>
+    <string name="mobile_update_notify_channel_desc">When a new TubePrime version is out</string>
     <string name="mobile_update_notify_title">New update available ✨</string>
-    <string name="mobile_update_notify_text">MeeTube %1$s is here. Tap to see what\'s new</string>
-    <string name="mobile_update_notify_love">Built with love and a few sleepless nights. If MeeTube makes your day a little better, a coffee ☕ keeps it going. No pressure ❤️</string>
+    <string name="mobile_update_notify_text">TubePrime %1$s is here. Tap to see what\'s new</string>
+    <string name="mobile_update_notify_love">Built with ❤️ by Shihab Mahmud. If TubePrime makes your day better, you can support it via Binance Pay or star it on GitHub!</string>
     <!-- NEWTUBE(theme): Settings > User interface > Theme. -->
     <string name="mobile_theme">Theme</string>
     <string name="mobile_theme_system">System default</string>
@@ -812,7 +812,7 @@
     <string name="mobile_report_no_browser">No browser to open GitHub</string>
     <string name="mobile_about_creator">Maintainer</string>
     <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> tubeprime --thank-you<br><font color="#E6EDF3">&#160;&#160;ads: 0 | sponsors: skipped | primeflow: on</font><br><font color="#8B949E">// MeeTube + Flow inspired, 100% open source<br>// GPL-3.0 · shihabx01/tubeprime</font>]]></string>
-    <string name="mobile_about_coffee_cta" translatable="false">sudo brew coffee</string>
+    <string name="mobile_about_coffee_cta" translatable="false">Support TubePrime</string>
     <string name="mobile_stats_today">Today</string>
     <string name="mobile_stats_hero_label">in TubePrime today</string>
     <string name="mobile_stats_videos">Videos</string>

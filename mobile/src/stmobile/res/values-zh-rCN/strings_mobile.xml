@@ -484,7 +484,6 @@
     <string name="mobile_description_views">观看次数</string>
     <string name="mobile_watch_count_placeholder">–</string>
     <string name="mobile_settings_card_style">卡片样式</string>
-    <string name="mobile_you_support">支持 MeeTube</string>
     <string name="mobile_card_style_plain">极简</string>
     <string name="mobile_card_style_plain_desc">黑色上的淡淡玻璃与玻璃边缘，无主题色</string>
     <string name="mobile_card_style_minimal">MeeTube 极简</string>
@@ -633,11 +632,6 @@
     <string name="mobile_update_notify_channel_desc">MeeTube 发布新版本时</string>
     <string name="mobile_update_notify_title">有新版本可用 ✨</string>
     <string name="mobile_update_notify_text">MeeTube %1$s 已发布，点按查看更新内容</string>
-    <string name="mobile_update_notify_love">用爱和几个不眠之夜打造。如果 MeeTube 让你的日子好了一点点，一杯咖啡 ☕ 能让它继续下去。不强求 ❤️</string>
-    <string name="mobile_about_repo_url">https://github.com/yashoncode/meetube</string>
-    <string name="mobile_about_dev_name">Yashwanth</string>
-    <string name="mobile_about_dev_handle">github.com/yashoncode</string>
-    <string name="mobile_about_dev_url">https://github.com/yashoncode</string>
     <string name="mobile_about_made_by">由 %1$s 制作</string>
     <string name="mobile_about_star_short">Star</string>
     <string name="mobile_about_share_short">分享</string>
@@ -660,8 +654,6 @@
     <string name="mobile_report_copied">报告已复制</string>
     <string name="mobile_report_no_browser">没有可打开 GitHub 的浏览器</string>
     <string name="mobile_about_creator">作者</string>
-    <string name="mobile_about_coffee_note">&lt;font color=#FF5F56&gt;●&lt;/font&gt; &lt;font color=#FFBD2E&gt;●&lt;/font&gt; &lt;font color=#27C93F&gt;●&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font color=#4ADE80&gt;$&lt;/font&gt; meetube --thank-you&lt;br&gt;&lt;font color=#E6EDF3&gt;&amp;#160;&amp;#160;ads: 0 | sponsors: skipped&lt;/font&gt;&lt;br&gt;&lt;font color=#8B949E&gt;// built at 3am on pure caffeine&lt;br&gt;// refill? totally optional :)&lt;/font&gt;</string>
-    <string name="mobile_about_coffee_cta">sudo brew coffee</string>
     <string name="mobile_stats_today">今天</string>
     <string name="mobile_stats_hero_label">今天在 MeeTube 中</string>
     <string name="mobile_stats_videos">视频</string>
@@ -705,7 +697,6 @@
     <string name="mobile_about_credit_newtube">NewTube：MeeTube 手机版的源头</string>
     <string name="mobile_about_credit_backdrop">Backdrop：栏上的液态玻璃透镜</string>
     <string name="mobile_about_credit_autoeq">AutoEq：耳机校正曲线</string>
-    <string name="mobile_about_site_url">https://github.com/yashoncode/meetube</string>
     <string name="mobile_next_in">%1$d 秒后播放下一个</string>
     <string name="mobile_next_play">立即播放</string>
     <string name="mobile_next_cancel">取消</string>

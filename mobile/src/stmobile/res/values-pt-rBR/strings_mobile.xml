@@ -117,7 +117,6 @@
     <string name="mobile_watch_share_at">Compartilhado de %1$s</string>
     <string name="mobile_comments_entry">Comentários</string>
     <string name="mobile_settings_card_style">Estilo dos cartões</string>
-    <string name="mobile_you_support">Apoie o MeeTube</string>
     <string name="mobile_card_style_plain">Minimalista</string>
     <string name="mobile_card_style_plain_desc">Vidro discreto sobre preto com uma borda de vidro, sem cor de destaque</string>
     <string name="mobile_card_style_minimal">MeeTube minimalista</string>
@@ -541,7 +540,6 @@
     <string name="mobile_update_notify_channel_desc">Quando uma nova versão do MeeTube sair</string>
     <string name="mobile_update_notify_title">Nova atualização disponível ✨</string>
     <string name="mobile_update_notify_text">O MeeTube %1$s chegou. Toque para ver as novidades</string>
-    <string name="mobile_update_notify_love">Feito com carinho e algumas noites sem dormir. Se o MeeTube deixa o seu dia um pouco melhor, um café ☕ ajuda a mantê-lo funcionando. Sem pressão ❤️</string>
     <string name="mobile_theme">Tema</string>
     <string name="mobile_theme_system">Padrão do sistema</string>
     <string name="mobile_theme_light">Claro</string>
