@@ -203,6 +203,11 @@ public final class MiniSize {
 
     /** Sizes and styles the card and its buttons; call where the card's buttons are styled. */
     public static void apply(Activity activity) {
+        if ((android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N
+                && activity.isInPictureInPictureMode())
+                || MiniPip.isHostPinned(activity)) {
+            return;
+        }
         float dp = dp(activity);
         boolean bar = isBar(activity);
         int type = type(activity);

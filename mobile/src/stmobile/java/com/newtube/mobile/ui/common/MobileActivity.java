@@ -119,7 +119,9 @@ public abstract class MobileActivity extends MotherActivity {
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         checkTheme();
-        if (findViewById(R.id.mobile_mini_player) != null) {
+        boolean inPip = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode())
+                || com.newtube.mobile.ui.playback.MiniPip.isHostPinned(this);
+        if (!inPip && findViewById(R.id.mobile_mini_player) != null) {
             // MEETUBE(issue #616): the mini bar's width and centring follow a rotation
             com.newtube.mobile.ui.playback.MiniSize.apply(this);
         }
@@ -228,7 +230,9 @@ public abstract class MobileActivity extends MotherActivity {
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
-            if (shouldInsetContentForSystemBars()) {
+            boolean inPip = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode())
+                    || com.newtube.mobile.ui.playback.MiniPip.isHostPinned(this);
+            if (!inPip && shouldInsetContentForSystemBars()) {
                 Insets insets = contentInsets(windowInsets);
                 boolean under = !shouldInsetContentForNavigationBar();
                 view.setPadding(insets.left, drawsUnderStatusBar() ? 0 : insets.top, insets.right, under ? 0 : insets.bottom);

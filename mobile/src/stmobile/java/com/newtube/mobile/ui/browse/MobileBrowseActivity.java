@@ -1055,6 +1055,13 @@ public class MobileBrowseActivity extends MobileActivity
 
         MiniPlayerBridge.fitToVideo(mMiniPlayerFrame); // NEWTUBE(issue #9): letterbox, never stretch
         attachMiniTexture();
+        if (mMiniPip != null && mMiniPip.isPinned()) {
+            updateMiniPlayPauseIcon(player);
+            mMiniPip.update();
+            Utils.removeCallbacks(mMiniPlayerTick);
+            Utils.postDelayed(mMiniPlayerTick, MINI_TICK_MS);
+            return;
+        }
         stopMiniSwipe();
         mMiniPlayerBar.animate().cancel(); // a closing card (closeMiniPlayer) comes back whole
         mMiniPlayerBar.setAlpha(1f);
@@ -5498,6 +5505,10 @@ public class MobileBrowseActivity extends MobileActivity
         // the grid with Home's own configuration when Home is next on screen. Once Home is
         // resumed it is on screen: minimizing from landscape delivers portrait here after
         // onResume but before the player stops, and skipping it then left two columns.
+        if ((mMiniPip != null && mMiniPip.isPinned())
+                || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode())) {
+            return;
+        }
         if (com.newtube.mobile.ui.playback.MobilePlaybackActivity.isCoveringScreens()
                 && !getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
             return;
