@@ -1,38 +1,69 @@
-# Add project specific ProGuard rules here.
-# By default, the flags in this file are appended to flags specified
-# in /usr/local/google/home/cartland/android-sdk/tools/proguard/proguard-android.txt
-# You can edit the include path and order by changing the proguardFiles
-# directive in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
-
-# Add any project specific keep options here:
-
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
-
-# Begin Enable minification
-
-#-ignorewarnings
+# Safe R8 shrinking rules for TubePrime fdroidRelease (< 30 MB for IzzyOnDroid / F-Droid).
+# Keep obfuscation off for clean stack traces and reflection safety.
 -dontobfuscate
 
 -keepattributes SourceFile,LineNumberTable
 -keepattributes Signature
 -keepattributes *Annotation*
-#-keepattributes InnerClasses
+-keepattributes InnerClasses,EnclosingMethod
 
-#-keep public class com.liskovsoft.youtubeapi.** { *; }
-#-keep class okhttp3.**{*;}
-#-keep interface okhttp3.** { *; }
+# Keep all TubePrime & SmartTube/MediaServiceCore reflection & JsonPath/Gson DTO classes
+-keep class com.liskovsoft.youtubeapi.** { *; }
+-keep class com.liskovsoft.mediaserviceinterfaces.** { *; }
+-keep class com.liskovsoft.sharedutils.** { *; }
+-keep class com.liskovsoft.smartyoutubetv2.common.prefs.** { *; }
+-keep class com.newtube.mobile.ui.common.Accent { *; }
+-keep class com.newtube.mobile.ui.common.AppIcon { *; }
 
+# Keep JNI native bindings (J2V8, Cronet, Conscrypt, FFmpeg Media3, Glide WebP)
+-keep class com.eclipsesource.v8.** { *; }
+-keep class org.chromium.** { *; }
+-keep class org.conscrypt.** { *; }
+-keep class org.jellyfin.media3.decoder.ffmpeg.** { *; }
+-keep class androidx.media3.** { *; }
+-keep class com.bumptech.glide.** { *; }
+-keep class com.github.zjupure.** { *; }
+-keep class com.integration.webp.** { *; }
+
+# Keep Protobuf (SABR / VoiceTranslator), Gson, JsonPath, Retrofit, OkHttp, DoubleTapPlayerView
+-keep class * extends com.google.protobuf.GeneratedMessageLite { *; }
+-keep class com.google.gson.** { *; }
+-keep class com.jayway.jsonpath.** { *; }
+-keep class retrofit2.** { *; }
+-keep class com.github.vkay94.** { *; }
+-keep class dev.mobile.dadb.** { *; }
+
+# Keep native methods everywhere
+-keepclasseswithmembernames,includedescriptorclasses class * {
+    native <methods>;
+}
+
+# Keep custom Views & Android components referenced from XML
+-keepclasseswithmembers class * extends android.view.View {
+    public <init>(android.content.Context);
+    public <init>(android.content.Context, android.util.AttributeSet);
+    public <init>(android.content.Context, android.util.AttributeSet, int);
+}
+
+# Suppress non-Android / optional compile-only reference warnings in libraries
 -dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
 -dontwarn com.jayway.jsonpath.**
 -dontwarn retrofit2.**
 -dontwarn org.slf4j.**
-
-# End Enable minification
+-dontwarn org.chromium.**
+-dontwarn org.conscrypt.**
+-dontwarn com.eclipsesource.v8.**
+-dontwarn okio.**
+-dontwarn okhttp3.**
+-dontwarn io.reactivex.**
+-dontwarn kotlin.**
+-dontwarn javax.annotation.**
+-dontwarn java.lang.invoke.**
+-dontwarn java.beans.**
+-dontwarn sun.misc.**
+-dontwarn com.google.errorprone.**
+-dontwarn org.checkerframework.**
+-dontwarn net.minidev.**
+-dontwarn org.mozilla.javascript.**
+-dontwarn com.squareup.**
+-dontwarn dev.mobile.dadb.**
