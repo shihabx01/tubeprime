@@ -567,7 +567,8 @@ public class MobilePlaybackActivity extends MobileActivity
                 // fullscreen in place) outlives the PiP window, which must stay video-only.
                 // MEETUBE(pip): a square or vertical video's PiP window is itself "portrait";
                 // the 16:9 box here left it half black, the fullscreen FAB in the black.
-                if (width > 0 && !this.mIsInPip && !this.mPipEnterPending
+                if (width > 0 && !this.mIsInPip && !this.mPipEnterPending && !this.mPipTransitionHidden
+                        && !(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode())
                         && layoutOrientation()
                         == Configuration.ORIENTATION_PORTRAIT) {
                     applyPortraitVideoHeight(width);
@@ -2288,6 +2289,10 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mVideoArea == null) {
             return;
         }
+        View watchArea = findViewById(R.id.mobile_watch_area);
+        if (watchArea != null && watchArea.getVisibility() != View.VISIBLE) {
+            watchArea.setVisibility(View.VISIBLE);
+        }
 
         // MEETUBE(lyrics-panel): fullscreen and Shorts close the panels; returning shows the page.
         if (orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -3539,7 +3544,8 @@ public class MobilePlaybackActivity extends MobileActivity
         // the watch UI; reapplying the portrait layout here un-hid it again, squeezing the whole
         // watch page into the tiny PiP window. PiP owns its video-only layout; the exit branch of
         // onPictureInPictureModeChanged restores everything below.
-        if (mIsInPip) {
+        if (mIsInPip || mPipEnterPending
+                || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode())) {
             // The follow-up of PiP entry, or a user resize of the PiP window: re-size the rung cap.
             if (mExoPlayerController != null) {
                 mExoPlayerController.setSmallWindowViewport("pip", newConfig);
@@ -4056,6 +4062,10 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     protected boolean shouldInsetContentForSystemBars() {
+        if (mIsInPip || mPipEnterPending || mPipTransitionHidden
+                || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode())) {
+            return false;
+        }
         // MEETUBE(shorts): a short runs under the status and navigation bars, edge to edge; its
         // overlay keeps clear of them itself (the listener on it in bindViews).
         // MEETUBE(fullscreen): so does the vertical fullscreen, its bars hidden.
@@ -4732,6 +4742,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         if (!entered) {
             // Refused: undo the pre-stripped layout so the watch page comes back.
+            refreshContentInsets();
             int orientation = layoutOrientation();
             applyWatchLayoutForOrientation(orientation);
             applySystemBarsForOrientation(orientation);
@@ -4778,6 +4789,11 @@ public class MobilePlaybackActivity extends MobileActivity
         // light theme's portrait backdrop is white below the status band). The exit restores it
         // through applySystemBarsForOrientation.
         getWindow().getDecorView().setBackgroundColor(Color.BLACK);
+        View content = findViewById(android.R.id.content);
+        if (content != null) {
+            content.setPadding(0, 0, 0, 0);
+        }
+        refreshContentInsets();
         // Defensive surface repair: a task/mini-player hand-off can leave the Activity-owned
         // TextureView detached for a frame. PiP must never snapshot the watch UI with no video
         // consumer. Do not steal a texture that is legitimately owned by an active mini card.
@@ -4796,6 +4812,13 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mWatchScroll != null) {
             mWatchScroll.setVisibility(View.GONE);
         }
+        View watchArea = findViewById(R.id.mobile_watch_area);
+        if (watchArea != null) {
+            watchArea.setVisibility(View.GONE);
+        }
+        if (mWatchRoot != null) {
+            roundCorners(mWatchRoot, false);
+        }
         if (mCommentsPanel != null) {
             mCommentsPanel.setSuspended(true);
         }
@@ -4803,6 +4826,7 @@ public class MobilePlaybackActivity extends MobileActivity
         applyWatchSide(0); // MEETUBE(issue #230): no Up next column in the pinned window
         if (mVideoArea != null) {
             mVideoArea.setVisibility(View.VISIBLE);
+            mVideoArea.setClipToOutline(false);
             LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) mVideoArea.getLayoutParams();
             lp.height = LinearLayout.LayoutParams.MATCH_PARENT;
             mCommentsSide = false; // the window is all video
@@ -5337,6 +5361,7 @@ public class MobilePlaybackActivity extends MobileActivity
             } else if (mPipTransitionHidden && !mIsInPip && !isInPictureInPictureMode() && !mPipEnterPending) {
                 // Gesture-home transition was cancelled before entering PiP: restore watch chrome.
                 mPipTransitionHidden = false;
+                refreshContentInsets();
                 int orientation = layoutOrientation();
                 applyWatchLayoutForOrientation(orientation);
                 applySystemBarsForOrientation(orientation);
@@ -5455,6 +5480,7 @@ public class MobilePlaybackActivity extends MobileActivity
             if (mShorts != null) {
                 mShorts.setInPip(false);
             }
+            refreshContentInsets();
             applyWatchLayoutForOrientation(orientation);
             applySystemBarsForOrientation(orientation);
             updatePlayPauseIcon();

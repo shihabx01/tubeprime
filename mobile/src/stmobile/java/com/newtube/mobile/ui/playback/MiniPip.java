@@ -8,15 +8,21 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.Color;
 import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.util.Rational;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
 import androidx.annotation.RequiresApi;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
 import com.google.android.material.card.MaterialCardView;
@@ -57,11 +63,16 @@ public final class MiniPip {
     private String mShown;
     // The card's own geometry, put back when the window expands.
     private ViewGroup.MarginLayoutParams mSavedLp;
+    private ConstraintLayout.LayoutParams mSavedConstraintLp;
+    private int mSavedGravity = Gravity.NO_GRAVITY;
     private float mSavedZ;
     private float mSavedX;
     private float mSavedY;
     private float mSavedRadius;
+    private float mSavedElevation;
     private int mSavedStroke;
+    private Drawable mSavedDecorBg;
+    private Drawable mSavedParentBg;
     private final Map<View, Integer> mSiblingVisibility = new LinkedHashMap<>();
 
     /** {@code onClosed}: the PiP window was closed - stop the video with it. */
@@ -103,6 +114,19 @@ public final class MiniPip {
 
     private static final java.util.Set<MiniPip> sAll =
             java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+
+    /** True while {@code host} owns a mini-player that is entering or currently filling a PiP window. */
+    public static boolean isHostPinned(Activity host) {
+        if (host == null) {
+            return false;
+        }
+        for (MiniPip pip : sAll) {
+            if (pip.mHost == host && pip.isPinned()) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     /**
      * A host is on its way into PiP (paused into it, mode callback not in yet). Android 17 resumes
@@ -265,13 +289,74 @@ public final class MiniPip {
     }
 
     private void fillWindow() {
-        mSavedLp = new ViewGroup.MarginLayoutParams((ViewGroup.MarginLayoutParams) mCard.getLayoutParams());
-        mSavedZ = mCard.getTranslationZ();
-        mSavedX = mCard.getTranslationX(); // the corner it was dragged to (MiniCardSwipe moves by translation)
-        mSavedY = mCard.getTranslationY();
+        ViewGroup parent = (ViewGroup) mCard.getParent();
         ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) mCard.getLayoutParams();
-        lp.width = ViewGroup.LayoutParams.MATCH_PARENT;
-        lp.height = ViewGroup.LayoutParams.MATCH_PARENT;
+        if (mSavedLp == null) {
+            mSavedLp = new ViewGroup.MarginLayoutParams(lp);
+            mSavedZ = mCard.getTranslationZ();
+            mSavedX = mCard.getTranslationX(); // the corner it was dragged to (MiniCardSwipe moves by translation)
+            mSavedY = mCard.getTranslationY();
+            if (lp instanceof ConstraintLayout.LayoutParams) {
+                ConstraintLayout.LayoutParams clp = (ConstraintLayout.LayoutParams) lp;
+                mSavedConstraintLp = new ConstraintLayout.LayoutParams(clp.width, clp.height);
+                mSavedConstraintLp.topToTop = clp.topToTop;
+                mSavedConstraintLp.topToBottom = clp.topToBottom;
+                mSavedConstraintLp.bottomToTop = clp.bottomToTop;
+                mSavedConstraintLp.bottomToBottom = clp.bottomToBottom;
+                mSavedConstraintLp.startToStart = clp.startToStart;
+                mSavedConstraintLp.startToEnd = clp.startToEnd;
+                mSavedConstraintLp.endToStart = clp.endToStart;
+                mSavedConstraintLp.endToEnd = clp.endToEnd;
+                mSavedConstraintLp.leftToLeft = clp.leftToLeft;
+                mSavedConstraintLp.leftToRight = clp.leftToRight;
+                mSavedConstraintLp.rightToLeft = clp.rightToLeft;
+                mSavedConstraintLp.rightToRight = clp.rightToRight;
+                mSavedConstraintLp.horizontalBias = clp.horizontalBias;
+                mSavedConstraintLp.verticalBias = clp.verticalBias;
+            } else if (lp instanceof FrameLayout.LayoutParams) {
+                mSavedGravity = ((FrameLayout.LayoutParams) lp).gravity;
+            }
+            if (mCard instanceof MaterialCardView) {
+                MaterialCardView card = (MaterialCardView) mCard;
+                mSavedRadius = card.getRadius();
+                mSavedElevation = card.getCardElevation();
+                mSavedStroke = card.getStrokeWidth();
+            }
+            if (parent != null) {
+                mSavedParentBg = parent.getBackground();
+            }
+            if (mHost.getWindow() != null) {
+                mSavedDecorBg = mHost.getWindow().getDecorView().getBackground();
+            }
+        }
+
+        // Clear ConstraintLayout anchors (e.g. bottom_toTopOf=@id/mobile_nav_glass) so an
+        // invisible bottom nav bar cannot push the PiP video above the top of the window.
+        if (lp instanceof ConstraintLayout.LayoutParams) {
+            ConstraintLayout.LayoutParams clp = (ConstraintLayout.LayoutParams) lp;
+            clp.width = 0;
+            clp.height = 0;
+            clp.topToTop = ConstraintLayout.LayoutParams.PARENT_ID;
+            clp.bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID;
+            clp.startToStart = ConstraintLayout.LayoutParams.PARENT_ID;
+            clp.endToEnd = ConstraintLayout.LayoutParams.PARENT_ID;
+            clp.topToBottom = ConstraintLayout.LayoutParams.UNSET;
+            clp.bottomToTop = ConstraintLayout.LayoutParams.UNSET;
+            clp.startToEnd = ConstraintLayout.LayoutParams.UNSET;
+            clp.endToStart = ConstraintLayout.LayoutParams.UNSET;
+            clp.leftToLeft = ConstraintLayout.LayoutParams.UNSET;
+            clp.leftToRight = ConstraintLayout.LayoutParams.UNSET;
+            clp.rightToLeft = ConstraintLayout.LayoutParams.UNSET;
+            clp.rightToRight = ConstraintLayout.LayoutParams.UNSET;
+            clp.horizontalBias = 0.5f;
+            clp.verticalBias = 0.5f;
+        } else {
+            lp.width = ViewGroup.LayoutParams.MATCH_PARENT;
+            lp.height = ViewGroup.LayoutParams.MATCH_PARENT;
+            if (lp instanceof FrameLayout.LayoutParams) {
+                ((FrameLayout.LayoutParams) lp).gravity = Gravity.FILL;
+            }
+        }
         lp.setMargins(0, 0, 0, 0);
         lp.setMarginStart(0);
         lp.setMarginEnd(0);
@@ -281,13 +366,25 @@ public final class MiniPip {
         mCard.setTranslationZ(1000f); // over the screen's other floating layers
         mCard.animate().cancel();
         // MEETUBE(issue #233): OEM PiP composition can put Home's glass above even a raised card.
-        ViewGroup parent = (ViewGroup) mCard.getParent();
-        for (int i = 0; i < parent.getChildCount(); i++) {
-            View sibling = parent.getChildAt(i);
-            if (sibling != mCard) {
-                mSiblingVisibility.put(sibling, sibling.getVisibility());
-                sibling.setVisibility(View.INVISIBLE);
+        if (parent != null) {
+            parent.setBackgroundColor(Color.BLACK);
+            for (int i = 0; i < parent.getChildCount(); i++) {
+                View sibling = parent.getChildAt(i);
+                if (sibling != mCard) {
+                    if (!mSiblingVisibility.containsKey(sibling)) {
+                        mSiblingVisibility.put(sibling, sibling.getVisibility());
+                    }
+                    sibling.setVisibility(View.INVISIBLE);
+                }
             }
+        }
+        if (mHost.getWindow() != null) {
+            mHost.getWindow().getDecorView().setBackgroundColor(Color.BLACK);
+        }
+        View content = mHost.findViewById(android.R.id.content);
+        if (content != null) {
+            content.setPadding(0, 0, 0, 0);
+            ViewCompat.requestApplyInsets(content);
         }
         mCard.setAlpha(1f);
         mCard.setScaleX(1f);
@@ -296,9 +393,8 @@ public final class MiniPip {
         NetPath.log("mini-pip fill alpha=" + mCard.getAlpha() + " z=" + mCard.getZ());
         if (mCard instanceof MaterialCardView) { // square, borderless: the PiP window rounds itself
             MaterialCardView card = (MaterialCardView) mCard;
-            mSavedRadius = card.getRadius();
-            mSavedStroke = card.getStrokeWidth();
             card.setRadius(0f);
+            card.setCardElevation(0f);
             card.setStrokeWidth(0);
         }
         setChromeVisible(false);
@@ -316,6 +412,7 @@ public final class MiniPip {
     }
 
     private void restoreCard() {
+        ViewGroup parent = (ViewGroup) mCard.getParent();
         for (Map.Entry<View, Integer> sibling : mSiblingVisibility.entrySet()) {
             sibling.getKey().setVisibility(sibling.getValue());
         }
@@ -323,11 +420,42 @@ public final class MiniPip {
         if (mSavedLp != null) {
             int fullW = mCard.getWidth();
             int fullH = mCard.getHeight();
+            if (parent != null) {
+                parent.setBackground(mSavedParentBg);
+            }
+            if (mHost.getWindow() != null) {
+                mHost.getWindow().getDecorView().setBackground(mSavedDecorBg);
+            }
+            mSavedParentBg = null;
+            mSavedDecorBg = null;
             if (mCard instanceof MaterialCardView) {
-                ((MaterialCardView) mCard).setRadius(mSavedRadius);
-                ((MaterialCardView) mCard).setStrokeWidth(mSavedStroke);
+                MaterialCardView card = (MaterialCardView) mCard;
+                card.setRadius(mSavedRadius);
+                card.setCardElevation(mSavedElevation);
+                card.setStrokeWidth(mSavedStroke);
             }
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) mCard.getLayoutParams();
+            if (lp instanceof ConstraintLayout.LayoutParams && mSavedConstraintLp != null) {
+                ConstraintLayout.LayoutParams clp = (ConstraintLayout.LayoutParams) lp;
+                clp.topToTop = mSavedConstraintLp.topToTop;
+                clp.topToBottom = mSavedConstraintLp.topToBottom;
+                clp.bottomToTop = mSavedConstraintLp.bottomToTop;
+                clp.bottomToBottom = mSavedConstraintLp.bottomToBottom;
+                clp.startToStart = mSavedConstraintLp.startToStart;
+                clp.startToEnd = mSavedConstraintLp.startToEnd;
+                clp.endToStart = mSavedConstraintLp.endToStart;
+                clp.endToEnd = mSavedConstraintLp.endToEnd;
+                clp.leftToLeft = mSavedConstraintLp.leftToLeft;
+                clp.leftToRight = mSavedConstraintLp.leftToRight;
+                clp.rightToLeft = mSavedConstraintLp.rightToLeft;
+                clp.rightToRight = mSavedConstraintLp.rightToRight;
+                clp.horizontalBias = mSavedConstraintLp.horizontalBias;
+                clp.verticalBias = mSavedConstraintLp.verticalBias;
+                mSavedConstraintLp = null;
+            } else if (lp instanceof FrameLayout.LayoutParams && mSavedGravity != Gravity.NO_GRAVITY) {
+                ((FrameLayout.LayoutParams) lp).gravity = mSavedGravity;
+                mSavedGravity = Gravity.NO_GRAVITY;
+            }
             lp.width = mSavedLp.width;
             lp.height = mSavedLp.height;
             lp.setMargins(mSavedLp.leftMargin, mSavedLp.topMargin, mSavedLp.rightMargin, mSavedLp.bottomMargin);
@@ -338,6 +466,10 @@ public final class MiniPip {
             mCard.setTranslationX(mSavedX);
             mCard.setTranslationY(mSavedY);
             mSavedLp = null;
+            View content = mHost.findViewById(android.R.id.content);
+            if (content != null) {
+                ViewCompat.requestApplyInsets(content);
+            }
             MiniSize.apply(mHost); // the type's glass and window, which fill() took off
             shrinkBack(fullW, fullH);
         }
