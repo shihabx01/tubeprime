@@ -1062,7 +1062,7 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 - **Chạm hai lần liên tiếp vào nút phát/tạm dừng để thao tác nhanh** giống YouTube (trước đây khi điều khiển đang ẩn, chạm lần hai lại làm ẩn điều khiển đi tiếp).
 - **Các bảng chọn trên màn hình ngang giữ cố định và cuộn được bên trong.** Mọi dòng tùy chọn đều dễ với tay tới, dòng cuối màn hình được cắt nửa mờ dần làm dấu hiệu danh sách vẫn còn tiếp.
 - Thu nhỏ nhẹ các nút thao tác trên Shorts và gỡ bỏ ảnh đại diện kênh thứ hai bị trùng bên dưới.
-- Bổ sung bản dịch cho tiếng Romania, tiếng Nga và tiếng Trung giản thể nhờ cộng đồng dịch thuật của NewTube trên [Weblate](https://hosted.weblate.org/projects/newtube/).
+- Bổ sung bản dịch cho tiếng Romania, tiếng Nga và tiếng Trung giản thể nhờ cộng đồng dịch thuật của NewTube trên Weblate.
 
 ### 🐛 Sửa lỗi
 
