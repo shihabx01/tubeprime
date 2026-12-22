@@ -88,14 +88,42 @@ Switch your entire visual vibe in **one tap** (Classic Flat or Liquid Glass):
 
 ## ⬇️ Download
 
-Download the latest signed APK from [**Releases**](https://github.com/shihabx01/tubeprime/releases/latest):
+<div align="center">
+
+<a href="https://shihabx01.github.io/fdroid-repo/">
+  <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="72" />
+</a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/shihabx01/tubeprime">
+  <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="72" />
+</a>
+<a href="https://github.com/shihabx01/tubeprime/releases/latest">
+  <img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="72" />
+</a>
+<!-- Enable once IzzyOnDroid #1196 is live:
+<a href="https://apt.izzysoft.de/fdroid/index/apk/com.tubeprime.app">
+  <img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="72" />
+</a>
+-->
+
+</div>
 
 | Variant | Best For |
 | :--- | :--- |
 | **`TubePrime_*_arm64-v8a.apk`** | Most modern Android phones (smaller download) |
 | **`TubePrime_*_universal.apk`** | Any Android 7.0+ phone or tablet |
 
-> **Android:** The APK is signed but not on Google Play, so Play Protect may warn when you sideload it — tap **Install anyway** (allow installs from your browser if prompted).
+> **Android:** The APK is signed with a permanent key, so future updates install in 1 click inside **Settings → Check for updates**, **F-Droid**, or **Obtainium** without uninstalling.
+
+---
+
+## 📸 Screenshots
+
+<div align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="180" alt="TubePrime Home" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="180" alt="TubePrime Music Mode" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="180" alt="TubePrime Theme Studio" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="180" alt="TubePrime Library" />
+</div>
 
 ---
 
