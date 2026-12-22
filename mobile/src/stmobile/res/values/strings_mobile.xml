@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- TubePrime branding: override app_name for the mobile flavor -->
-    <string name="app_name" translatable="false">TubePrime</string>
+    <string name="app_name" translatable="false">YouTube</string>
     <string name="mobile_player_back">Back</string>
     <string name="mobile_player_minimize">Minimize</string>
     <string name="mobile_player_audio_only">Audio only</string>
