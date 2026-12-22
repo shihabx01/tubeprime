@@ -5,17 +5,19 @@ import android.view.View;
 /** MEETUBE(glass): wires a {@link GlassView} to the {@link GlassSource} it frosts. */
 public final class Glass {
     private static final String PREFS = "meetube_app";
-    private static final String KEY_LIQUID = "liquid_glass";
+    private static final String KEY_LIQUID = "liquid_glass_v2";
     private static final String KEY_PLAYER_FROST = "player_frost"; // before Player buttons: read once, as its default
     private static final String KEY_PLAYER_BUTTONS = "player_buttons";
+    private static final String KEY_SHORTS_BUBBLES = "shorts_bubbles_v2";
+    private static final String KEY_PLAYER_BUBBLES = "player_bubbles_v2";
 
     private Glass() {
     }
 
-    /** The Liquid glass setting: off, every glass is a plain frosted blur (no lens, light or grain). */
+    /** The Liquid glass setting: off by default for clean flat UI; 1-tap Theme Studio enables full liquid glass. */
     public static boolean isLiquid(android.content.Context context) {
         return !BatterySaver.lite() // MEETUBE(issue #93)
-                && context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getBoolean(KEY_LIQUID, true);
+                && context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getBoolean(KEY_LIQUID, false);
     }
 
     public static void setLiquid(android.content.Context context, boolean on) {
@@ -44,14 +46,14 @@ public final class Glass {
         context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putInt(KEY_PLAYER_BUTTONS, style).apply();
     }
 
-    /** Settings > Player buttons: the Shorts buttons on their glass discs (on), or bare icons. */
+    /** Settings > Player buttons: the Shorts buttons on their glass discs (on), or bare icons (default). */
     public static boolean shortsBubbles(android.content.Context context) {
-        return context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getBoolean("shorts_bubbles", !wasMinimal(context));
+        return context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getBoolean(KEY_SHORTS_BUBBLES, false);
     }
 
     /** The same for the video player's controls, normal and full screen (read when a video opens). */
     public static boolean playerBubbles(android.content.Context context) {
-        return context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getBoolean("player_bubbles", !wasMinimal(context));
+        return context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getBoolean(KEY_PLAYER_BUBBLES, false);
     }
 
     private static boolean wasMinimal(android.content.Context context) {
@@ -59,7 +61,7 @@ public final class Glass {
     }
 
     public static void setPlayerBubbles(android.content.Context context, boolean on) {
-        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putBoolean("player_bubbles", on).apply();
+        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putBoolean(KEY_PLAYER_BUBBLES, on).apply();
     }
 
     /**
@@ -82,7 +84,7 @@ public final class Glass {
     public static void setAllBubbles(android.content.Context context, boolean shorts, boolean on) {
         android.content.SharedPreferences prefs = context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE);
         android.content.SharedPreferences.Editor edit = prefs.edit()
-                .putBoolean(shorts ? "shorts_bubbles" : "player_bubbles", on);
+                .putBoolean(shorts ? KEY_SHORTS_BUBBLES : KEY_PLAYER_BUBBLES, on);
         String prefix = shorts ? "bubble_mobile_shorts_" : "bubble_mobile_player_";
         for (String key : prefs.getAll().keySet()) {
             if (key.startsWith(prefix)) {
@@ -119,7 +121,7 @@ public final class Glass {
     }
 
     public static void setShortsBubbles(android.content.Context context, boolean on) {
-        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putBoolean("shorts_bubbles", on).apply();
+        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putBoolean(KEY_SHORTS_BUBBLES, on).apply();
     }
 
     /** MEETUBE(glass segmented): Home's topic chips and the search filters, as separate pills or one glass segment. */

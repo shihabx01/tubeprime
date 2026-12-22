@@ -11,7 +11,7 @@ import androidx.annotation.NonNull;
  */
 public final class PrimeThemes {
     private static final String PREFS = "tubeprime_themes";
-    private static final String KEY_PRESET = "preset_id";
+    private static final String KEY_PRESET = "preset_id_v2";
 
     public static final String CLASSIC_DARK = "classic_dark";
     public static final String CLASSIC_LIGHT = "classic_light";
@@ -65,7 +65,7 @@ public final class PrimeThemes {
 
     @NonNull
     public static String current(@NonNull Context context) {
-        return prefs(context).getString(KEY_PRESET, CRIMSON_GLASS);
+        return prefs(context).getString(KEY_PRESET, CLASSIC_DARK);
     }
 
     @NonNull

@@ -73,10 +73,10 @@ jobs:
           keyPassword=$KEY_PASSWORD
           EOF
 
-      - name: Build signed release APKs
+      - name: Build signed release & F-Droid store APKs
         run: |
           chmod +x gradlew
-          ./gradlew :mobile:assembleStmobileRelease \
+          ./gradlew :mobile:assembleStmobileRelease :mobile:assembleStmobileFdroidRelease \
             -PtubeprimeVersionCode="${{ steps.ver.outputs.version_code }}" \
             -PtubeprimeVersionName="${{ steps.ver.outputs.version }}"
 
@@ -86,19 +86,39 @@ jobs:
           VERSION="${{ steps.ver.outputs.version }}"
           TAG="${{ steps.ver.outputs.tag }}"
           VERSION_CODE="${{ steps.ver.outputs.version_code }}"
+
+          # Main builds (with 1-click in-app GitHub updater)
           cp "mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_${VERSION}_arm64-v8a.apk" dist/
           if [ -f "mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_${VERSION}_armeabi-v7a.apk" ]; then
             cp "mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_${VERSION}_armeabi-v7a.apk" dist/
           fi
           cp "mobile/build/outputs/renamed_apks/stmobileRelease/TubePrime_${VERSION}_universal.apk" dist/
+
+          # F-Droid / OpenAPK / IzzyOnDroid compliant builds (no self-updater, no REQUEST_INSTALL_PACKAGES)
+          cp "mobile/build/outputs/renamed_apks/stmobileFdroidRelease/TubePrime_${VERSION}_fdroid_arm64-v8a.apk" dist/
+          if [ -f "mobile/build/outputs/renamed_apks/stmobileFdroidRelease/TubePrime_${VERSION}_fdroid_armeabi-v7a.apk" ]; then
+            cp "mobile/build/outputs/renamed_apks/stmobileFdroidRelease/TubePrime_${VERSION}_fdroid_armeabi-v7a.apk" dist/
+          fi
           ls -lh dist/
 
-          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
-          echo "Using apksigner: $APKSIGNER"
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          APKSIGNER="$BUILD_TOOLS/apksigner"
+          AAPT2="$BUILD_TOOLS/aapt2"
+          echo "Using build-tools: $BUILD_TOOLS"
           for apk in dist/*.apk; do
-            echo "Verifying $apk ..."
+            echo "Verifying signature of $apk ..."
             "$APKSIGNER" verify --verbose "$apk"
           done
+
+          # Prove fdroid APKs carry zero REQUEST_INSTALL_PACKAGES permission
+          for fapk in dist/*_fdroid_*.apk; do
+            echo "Auditing permissions of $fapk ..."
+            if "$AAPT2" dump permissions "$fapk" | grep -q "REQUEST_INSTALL_PACKAGES"; then
+              echo "::error::FDroid APK $fapk still declares REQUEST_INSTALL_PACKAGES!"
+              exit 1
+            fi
+          done
+          echo "Verified: F-Droid store APKs have no REQUEST_INSTALL_PACKAGES permission."
 
           git log -n 6 --pretty=format:"%s" > release_notes.txt
           python3 tools/update_manifest.py \
@@ -131,13 +151,14 @@ jobs:
             echo ""
             echo "| Variant | Best For |"
             echo "| :--- | :--- |"
-            echo "| **\`TubePrime_${VERSION}_arm64-v8a.apk\`** | Most modern Android phones (smaller download) |"
+            echo "| **\`TubePrime_${VERSION}_arm64-v8a.apk\`** | Most modern Android phones (includes 1-click in-app updater) |"
             if [ -f "dist/TubePrime_${VERSION}_armeabi-v7a.apk" ]; then
-              echo "| **\`TubePrime_${VERSION}_armeabi-v7a.apk\`** | Older 32-bit Android phones |"
+              echo "| **\`TubePrime_${VERSION}_armeabi-v7a.apk\`** | Older 32-bit Android phones (includes 1-click in-app updater) |"
             fi
             echo "| **\`TubePrime_${VERSION}_universal.apk\`** | Any Android 7.0+ phone or tablet |"
+            echo "| **\`TubePrime_${VERSION}_fdroid_arm64-v8a.apk\`** | F-Droid / OpenAPK / Store-compliant build (no self-updater, no \`REQUEST_INSTALL_PACKAGES\`) |"
             echo ""
-            echo "> **In-App Updates:** Already installed a permanent-signed TubePrime build? Open **Settings → Check for updates** (or **You** tab) to update in 1 click without uninstalling."
+            echo "> **In-App Updates:** Already installed a permanent-signed TubePrime build? Open **Settings → Check for updates** to update in 1 click without uninstalling."
           } > release_body.md
 
           if gh release view "$TAG" >/dev/null 2>&1; then

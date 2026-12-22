@@ -26,12 +26,12 @@ public final class YouTubeMode {
 
     public static boolean isOn(Context context) {
         return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getBoolean("on", false);
+                .getBoolean("on_v2", true);
     }
 
     public static void setOn(Context context, boolean on) {
         context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .edit().putBoolean("on", on).apply();
+                .edit().putBoolean("on_v2", on).apply();
     }
 
     /** MEETUBE(issue #477): Customization > Video / Shorts corners, in dp; -1 keeps the theme's own. */

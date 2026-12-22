@@ -220,6 +220,12 @@ android {
                 signingConfig signingConfigs.release
             }
         }
+        // Store / F-Droid compliant release build: no in-app updater and no REQUEST_INSTALL_PACKAGES.
+        fdroidRelease {
+            initWith release
+            matchingFallbacks = ['release']
+            buildConfigField "boolean", "IN_APP_UPDATES", "false"
+        }
         // Use same key for release and debug for testing
         debug {
             if (keystorePropertiesFile.exists()) {
@@ -334,16 +340,17 @@ androidComponents {
         def copyTask = tasks.register("copyRenamedApksFor${variant.name.capitalize()}", CopyRenamedApks) {
             output.set(layout.buildDirectory.dir("outputs/renamed_apks/${variant.name}"))
             builtArtifactsLoader.set(variant.artifacts.getBuiltArtifactsLoader())
-            // A -Pfdroid build is a different APK (updater off, Maven J2V8): its files must not
-            // overwrite the regular release files when both are built in one checkout.
-            nameTag.set(project.hasProperty('fdroid') ? 'fdroid_' : '')
+            // A -Pfdroid or fdroidRelease build is a store-compliant APK (updater off, no REQUEST_INSTALL_PACKAGES).
+            boolean isFdroid = variant.buildType == 'fdroidRelease' || project.hasProperty('fdroid')
+            nameTag.set(isFdroid ? 'fdroid_' : '')
         }
         variant.artifacts.use(copyTask).wiredWith { it.input }.toListenTo(SingleArtifact.APK.INSTANCE)
     }
 
     // Install-time ART profile (see EmbeddedArtProfileTask) for the non-debuggable builds that get
-    // installed and timed: release, and benchmark (release-derived) so it can be measured.
+    // installed and timed: release, fdroidRelease, and benchmark (release-derived) so it can be measured.
     onVariants(selector().withBuildType('release')) { variant -> registerEmbeddedArtProfile(variant) }
+    onVariants(selector().withBuildType('fdroidRelease')) { variant -> registerEmbeddedArtProfile(variant) }
     onVariants(selector().withBuildType('benchmark')) { variant -> registerEmbeddedArtProfile(variant) }
 }
 

@@ -558,9 +558,17 @@ public class MobileBrowseActivity extends MobileActivity
         mTopBar = new BrowseTopBar(this, () -> getOnBackPressedDispatcher().onBackPressed());
 
         // MEETUBE(glass): the floating nav pill blurs the page scrolling under it (real backdrop
-        // blur via RenderNode on API 31+, BlurView's own fallback below that).
-        com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_nav_glass),
-                findViewById(R.id.mobile_blur_target));
+        // blur via RenderNode on API 31+, BlurView's own fallback below that). In flat Classic mode
+        // (YouTubeMode + no liquid glass), use a clean solid page-colored docked bar like YouTube.
+        com.newtube.mobile.ui.common.GlassView navGlass = findViewById(R.id.mobile_nav_glass);
+        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)
+                && !com.newtube.mobile.ui.common.Glass.isLiquid(this)) {
+            navGlass.setSource(null);
+            navGlass.setTint(androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background));
+            navGlass.setSeeThrough();
+        } else {
+            com.newtube.mobile.ui.common.Glass.blur(navGlass, findViewById(R.id.mobile_blur_target));
+        }
         mSearchFab = findViewById(R.id.mobile_search_fab);
         com.newtube.mobile.ui.common.Stretch.attach(findViewById(R.id.mobile_brand_glass)); // MEETUBE(stretch, #489)
         mSnowCap = com.newtube.mobile.ui.common.SnowCap.install(findViewById(R.id.mobile_brand_glass));
@@ -1134,7 +1142,13 @@ public class MobileBrowseActivity extends MobileActivity
 
         com.newtube.mobile.ui.common.GlassView frost = findViewById(R.id.mobile_top_frost);
         frost.setVisibility(View.VISIBLE);
-        com.newtube.mobile.ui.common.Glass.blur(frost, findViewById(R.id.mobile_blur_target));
+        if (!com.newtube.mobile.ui.common.Glass.isLiquid(this)) {
+            frost.setSource(null);
+            frost.setTint(androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background));
+            frost.setSeeThrough();
+        } else {
+            com.newtube.mobile.ui.common.Glass.blur(frost, findViewById(R.id.mobile_blur_target));
+        }
         View top = findViewById(R.id.mobile_top_glass);
         View tabs = findViewById(R.id.mobile_chip_track);
         frost.getViewTreeObserver().addOnPreDrawListener(() -> {
