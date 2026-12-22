@@ -6,9 +6,9 @@
 
 # TubePrime
 
-### Liquid Glass UI meets On-Device Feed Control.
+### Ad-free YouTube & Music for Android — Classic Flat or Liquid Glass.
 
-An open-source Android client for **YouTube & YouTube Music** combining the polish of **MeeTube** with **Flow-inspired** on-device personalization and theme presets — free, ad-free, and GPL-3.0.
+A fast, free, and open-source Android client for **YouTube & YouTube Music** with **SponsorBlock**, **Background & PiP playback**, **in-app 4K downloads**, **PrimeFlow local feed control**, and one-tap **Classic Flat & Liquid Glass** themes — GPL-3.0, zero ads, zero trackers.
 
 <br />
 
@@ -41,16 +41,16 @@ An open-source Android client for **YouTube & YouTube Music** combining the poli
 <table>
   <tr>
     <td align="center" width="33%">
-      <h3>🧊 Liquid Glass + Music</h3>
-      Translucent glass navigation, frosted sheets, and a 1-tap switch between YouTube Videos and Music mode with synced lyrics &amp; AI Karaoke.
+      <h3>🎨 Classic Flat &amp; Liquid Glass</h3>
+      Switch in one tap between clean YouTube-style Classic Dark/Light (no glass blur) or modern Liquid Glass &amp; AMOLED themes.
     </td>
     <td align="center" width="33%">
       <h3>🧠 PrimeFlow Local Engine</h3>
-      Flow-inspired 100% on-device taste ranking plus channel, keyword/topic, and Home livestream blockers — inspectable and clearable anytime.
+      100% on-device taste ranking plus channel, keyword/topic, and Home livestream blockers — inspectable and clearable anytime.
     </td>
     <td align="center" width="33%">
-      <h3>🎨 Theme Studio</h3>
-      9 curated one-tap presets (Crimson Glass, Flow Midnight Ocean, AMOLED Pure Black, Emerald Flow, Violet Nebula, Light Glass, and more).
+      <h3>🎵 Videos + Music Mode</h3>
+      1-tap switch between YouTube Videos and Music mode with synced lyrics, equalizer, and background audio.
     </td>
   </tr>
   <tr>
@@ -59,12 +59,12 @@ An open-source Android client for **YouTube & YouTube Music** combining the poli
       Use completely signed out or sign in via Google OAuth device-code flow to sync your subscriptions, playlists, and watch history.
     </td>
     <td align="center" width="33%">
-      <h3>⚡ Ad-Free &amp; SponsorBlock</h3>
-      Built-in SponsorBlock, DeArrow titles/thumbnails, Return YouTube Dislike, background play, PiP, and zero analytics or trackers.
+      <h3>⚡ Ad-Free, PiP &amp; SponsorBlock</h3>
+      Built-in SponsorBlock, DeArrow titles/thumbnails, Return YouTube Dislike, smooth Picture-in-Picture, and zero analytics or trackers.
     </td>
     <td align="center" width="33%">
-      <h3>📥 4K Downloads &amp; Media3</h3>
-      Modern AndroidX Media3 playback with SABR support, gesture controls, equalizer, and offline video/audio downloads.
+      <h3>📥 Private In-App 4K Downloads</h3>
+      Save videos/audio privately inside TubePrime (never cluttering your gallery) with an optional separate "Download to Gallery" button.
     </td>
   </tr>
 </table>
@@ -74,15 +74,15 @@ An open-source Android client for **YouTube & YouTube Music** combining the poli
 ## 🧠 PrimeFlow & Theme Studio
 
 ### PrimeFlow (`Settings → PrimeFlow`)
-Inspired by **Flow's FlowNeuro & Content Preferences**, built directly on-device with zero telemetry:
+100% on-device feed control with zero telemetry:
 - **Local Taste Ranking:** Learns your watched channels and title keywords privately on-device and gently boosts relevant videos on Home.
 - **Channel & Keyword Blocker:** Hide noisy channels or comma-separated topics (`brainrot, prank, reaction`) across Home, Feeds, and Search.
 - **Hide Live Streams on Home:** Keep active livestreams out of your main Home feed.
 - **Full Transparency:** Inspect your learned local channels & topics anytime or wipe them in one tap.
 
 ### Theme Studio (`Settings → Customization → Theme and colours`)
-Switch your entire visual vibe in **one tap** (Theme + Accent + Glass Sheet + Nav Bar):
-- **TubePrime Crimson Glass** · **Flow Midnight Ocean** · **AMOLED Pure Black** · **Emerald Flow** · **Violet Nebula** · **Sunset Glow** · **Sakura Mist** · **Crisp Light Glass** · **Clean YouTube Classic**
+Switch your entire visual vibe in **one tap** (Classic Flat or Liquid Glass):
+- **Classic Dark (No Glass)** · **Classic Light (No Glass)** · **TubePrime Crimson Glass** · **Flow Midnight Ocean** · **AMOLED Pure Black** · **Emerald Flow** · **Violet Nebula** · **Sunset Glow** · **Sakura Mist** · **Crisp Light Glass**
 
 ---
 

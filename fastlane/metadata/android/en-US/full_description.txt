@@ -1,0 +1,13 @@
+TubePrime is a fast, free, and open-source Android client for YouTube and YouTube Music — built with zero ads, zero trackers, and full control over how you watch and listen.
+
+Features:
+• Classic Flat & Liquid Glass Themes: Switch in one tap between clean YouTube-style Classic Dark/Light (flat docked bar, solid sheets, no glass blur) or modern Liquid Glass, AMOLED, and colorful presets.
+• Ad-Free + SponsorBlock: Automatically skip sponsors, intros, outros, and self-promotions, with DeArrow titles/thumbnails and Return YouTube Dislike built in.
+• Videos + Music Mode: Seamless 1-tap switch between YouTube Videos and Music mode with synced lyrics, equalizer, and background audio.
+• Smooth Picture-in-Picture & Background Play: Keep listening with the screen off or float videos smoothly across apps.
+• Private In-App 4K Downloads: Save videos and audio privately inside TubePrime without cluttering your phone gallery, with an optional separate "Download to Gallery" button whenever you want to export.
+• PrimeFlow Local Feed Control: 100% on-device taste ranking plus channel, keyword/topic, and Home livestream blockers with zero telemetry.
+• Optional Google Sign-In: Use completely signed out or sign in via Google OAuth device-code flow to sync subscriptions, playlists, and watch history.
+• Built-in GitHub Updater: Check and install signed updates right inside Settings.
+
+License: GNU General Public License v3.0 (GPL-3.0).
