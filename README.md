@@ -99,6 +99,8 @@ Download the latest signed APK from [**Releases**](https://github.com/shihabx01/
 | **`TubePrime_*_arm64-v8a.apk`** | Most modern Android phones (smaller download) |
 | **`TubePrime_*_universal.apk`** | Any Android 7.0+ phone or tablet |
 
+> **Android:** The APK is signed but not on Google Play, so Play Protect may warn when you sideload it — tap **Install anyway** (allow installs from your browser if prompted).
+
 ---
 
 ## 🛠️ Building from Source
