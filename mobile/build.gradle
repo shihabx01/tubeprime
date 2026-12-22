@@ -220,10 +220,13 @@ android {
                 signingConfig signingConfigs.release
             }
         }
-        // Store / F-Droid compliant release build: no in-app updater and no REQUEST_INSTALL_PACKAGES.
+        // Store / F-Droid compliant release build: no in-app updater, no REQUEST_INSTALL_PACKAGES,
+        // and R8 code + resource shrinking to keep arm64-v8a cleanly under IzzyOnDroid's 30 MB cap.
         fdroidRelease {
             initWith release
             matchingFallbacks = ['release']
+            minifyEnabled true
+            shrinkResources true
             buildConfigField "boolean", "IN_APP_UPDATES", "false"
         }
         // Use same key for release and debug for testing
