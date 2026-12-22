@@ -130,7 +130,7 @@ If TubePrime makes your day better, you can support its development via **Binanc
         <img src="https://github.com/shihabx01.png?size=96" width="76" alt="Shihab Mahmud" /><br />
         <sub><b>Shihab Mahmud</b></sub>
       </a><br />
-      <sub><a href="https://github.com/shihabx01">GitHub</a> · <a href="https://www.facebook.com/ShihabMahmud">Facebook</a></sub>
+      <sub><a href="https://github.com/shihabx01">GitHub</a> · <a href="https://www.facebook.com/rm.shihab.37">Facebook</a></sub>
     </td>
   </tr>
 </table>
@@ -154,6 +154,6 @@ TubePrime is licensed under the **GNU General Public License v3.0** — see [LIC
 
 Made with ❤️ by **[Shihab Mahmud](https://github.com/shihabx01)** 🇧🇩
 
-[Releases](https://github.com/shihabx01/tubeprime/releases) · [Report a Bug](https://github.com/shihabx01/tubeprime/issues/new?template=1-bug_report.yml) · [Request a Feature](https://github.com/shihabx01/tubeprime/issues/new?template=2-feature-request.yml) · [Facebook](https://www.facebook.com/ShihabMahmud)
+[Releases](https://github.com/shihabx01/tubeprime/releases) · [Report a Bug](https://github.com/shihabx01/tubeprime/issues/new?template=1-bug_report.yml) · [Request a Feature](https://github.com/shihabx01/tubeprime/issues/new?template=2-feature-request.yml) · [Facebook](https://www.facebook.com/rm.shihab.37)
 
 </div>
