@@ -1736,7 +1736,7 @@ Thanks to everyone who reports issues, and in this release to @sushi1579, @AshUc
 - **A quick double tap on play/pause plays or pauses**, like YouTube. With the controls hidden, the second tap used to hide them again.
 - **Player sheets in landscape stay still and scroll.** Every row is in reach, and the last row on screen is cut in half and fades out, a hint that the list goes on.
 - Shorts action buttons are a little smaller, and the second channel picture under them is gone.
-- Romanian, Russian and Simplified Chinese cover more of the app, thanks to NewTube's translators on [Weblate](https://hosted.weblate.org/projects/newtube/).
+- Romanian, Russian and Simplified Chinese cover more of the app, thanks to NewTube's translators on Weblate.
 
 ### 🐛 Fixed
 

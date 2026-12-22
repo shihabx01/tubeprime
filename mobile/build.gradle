@@ -271,6 +271,11 @@ android {
     }
 
     sourceSets {
+        // Optional runtime-download add-ons (Discord Rich Presence, Karaoke ONNX) stay out of
+        // fdroidRelease so F-Droid builds contain zero DexClassLoader or external DEX downloads.
+        release.java.srcDir 'src/addons/java'
+        debug.java.srcDir 'src/addons/java'
+        benchmark.java.srcDir 'src/addons/java'
         androidTest.java.srcDir '../sabr-media3/src/testSupport/java'
         // Optional, generated synthetic input for explicitly opted-in link comparisons.
         // Generate with tools/generate-sabr-comparison-fixtures.sh; never part of the app APK.

@@ -43,6 +43,7 @@ import dalvik.system.DexClassLoader;
  * Keystore key; shared_prefs/discord.xml stays out of backups.
  */
 public final class DiscordAddon {
+    public static final boolean SUPPORTED = true;
     private static final String TAG = "DiscordAddon";
     private static final String URL = "https://github.com/yashoncode/meetube/releases/download/discord-status-addon-v1/discord-presence-1.dex";
     public static final long SIZE = 18988;

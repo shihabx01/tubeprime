@@ -151,11 +151,14 @@ jobs:
       - name: Build signed F-Droid Store APKs
         run: |
           chmod +x gradlew
-          ./gradlew :mobile:assembleStmobileFdroidRelease --no-daemon \
+          # Mirror Official F-Droid prebuild: strip prebuilt j2v8 .so binaries and dynamic-DEX addons
+          # so -Pfdroid resolves j2v8 from Maven Central and compiles zero DexClassLoader code.
+          rm -rf SharedModules/j2v8/src/main/jniLibs mobile/src/addons
+          ./gradlew :mobile:assembleStmobileFdroidRelease -Pfdroid --no-daemon \
             -PtubeprimeVersionCode="${{ needs.version.outputs.version_code }}" \
             -PtubeprimeVersionName="${{ needs.version.outputs.version }}"
 
-      - name: Collect, verify signature & audit permissions of F-Droid APKs
+      - name: Collect, verify signature & audit permissions/DEX of F-Droid APKs
         run: |
           mkdir -p dist-fdroid
           VERSION="${{ needs.version.outputs.version }}"
@@ -170,8 +173,21 @@ jobs:
               echo "::error::FDroid APK $fapk still declares REQUEST_INSTALL_PACKAGES!"
               exit 1
             fi
+            python3 - "$fapk" <<'PY'
+          import sys, zipfile
+          apk = sys.argv[1]
+          forbidden = [b"dalvik/system/DexClassLoader", b"discord-presence-1.dex", b"karaoke-1/karaoke-"]
+          with zipfile.ZipFile(apk) as z:
+              for name in z.namelist():
+                  if name.endswith(".dex"):
+                      data = z.read(name)
+                      for needle in forbidden:
+                          if needle in data:
+                              raise SystemExit(f"ERROR: {apk} ({name}) contains forbidden F-Droid reference: {needle!r}")
+          print(f"DEX audit clean (0 DexClassLoader / remote DEX references): {apk}")
+          PY
           done
-          echo "Verified: F-Droid store APKs carry ZERO REQUEST_INSTALL_PACKAGES permission."
+          echo "Verified: F-Droid store APKs carry ZERO REQUEST_INSTALL_PACKAGES and ZERO DexClassLoader."
           ls -lh dist-fdroid/
 
       - name: Upload F-Droid Store APKs
