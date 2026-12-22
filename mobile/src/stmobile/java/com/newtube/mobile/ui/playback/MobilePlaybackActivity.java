@@ -1839,6 +1839,9 @@ public class MobilePlaybackActivity extends MobileActivity
             if ((r - l) != (or_ - ol) || (b - t) != (ob - ot)) {
                 applyControlsInsets();
             }
+            if ((l != ol || t != ot || r != or_ || b != ob) && (r > l) && (b > t) && !mIsInPip && !mPipEnterPending) {
+                v.post(this::updatePipActions);
+            }
             if (mShortsCommentsGone >= 0f) {
                 followShortsComments(mShortsCommentsGone); // MEETUBE(shorts): the box's new size
             }
@@ -3505,8 +3508,11 @@ public class MobilePlaybackActivity extends MobileActivity
             logPip("leave-skip reason=off");
             return;
         }
-        // Only auto-enter PiP while actually playing (matches YouTube; avoids PiP on a paused pre-roll).
-        if (mPlayer == null || !isPlaying()) {
+        // Only auto-enter PiP while playing or buffering (matches YouTube & shouldAutoEnterPip).
+        boolean playingOrBuffering = mExoPlayerController != null
+                && mExoPlayerController.getPlayWhenReady()
+                && !mIsEnded;
+        if (mPlayer == null || !playingOrBuffering) {
             logPip("leave-skip reason=not-playing");
             return;
         }
@@ -4830,7 +4836,11 @@ public class MobilePlaybackActivity extends MobileActivity
                     buildPipAction(ACTION_PIP_NEXT, PIP_REQUEST_NEXT, R.drawable.ic_player_next,
                             R.string.mobile_player_next)));
         } else {
-            builder.setActions(java.util.Arrays.asList(buildAudioOnlyAction(), buildPlayPauseAction()));
+            builder.setActions(java.util.Arrays.asList(
+                    buildAudioOnlyAction(),
+                    buildPlayPauseAction(),
+                    buildPipAction(ACTION_PIP_NEXT, PIP_REQUEST_NEXT, R.drawable.ic_player_next,
+                            R.string.mobile_player_next)));
         }
 
         // Android 12+ gesture navigation does NOT deliver onUserLeaveHint in time for the home
@@ -4841,6 +4851,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // state by updatePipActions() so a paused/ended video doesn't PiP (matches YouTube).
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             builder.setAutoEnterEnabled(shouldAutoEnterPip());
+            builder.setSeamlessResizeEnabled(true);
         }
 
         return builder.build();
@@ -5143,30 +5154,39 @@ public class MobilePlaybackActivity extends MobileActivity
 
     /** Video aspect ratio for the PiP window, clamped to the range Android accepts (~0.42..2.39). */
     private Rational getVideoAspectRatio() {
-        int width = 16;
-        int height = 9;
+        float ratio = 16f / 9f;
+        boolean resolved = false;
 
-        if (mPlayer != null && mPlayer.getVideoFormat() != null && mPlayer.getVideoFormat().height > 0) {
-            width = mPlayer.getVideoFormat().width;
-            height = mPlayer.getVideoFormat().height;
-        } else if (mVideoAspect > 0) {
+        if (mPlayer != null) {
+            androidx.media3.common.VideoSize size = mPlayer.getVideoSize();
+            if (size != null && size.width > 0 && size.height > 0) {
+                float par = size.pixelWidthHeightRatio > 0f ? size.pixelWidthHeightRatio : 1f;
+                ratio = (size.width * par) / size.height;
+                resolved = true;
+            } else if (mPlayer.getVideoFormat() != null && mPlayer.getVideoFormat().width > 0 && mPlayer.getVideoFormat().height > 0) {
+                androidx.media3.common.Format fmt = mPlayer.getVideoFormat();
+                float par = fmt.pixelWidthHeightRatio > 0f ? fmt.pixelWidthHeightRatio : 1f;
+                float raw = (fmt.width * par) / fmt.height;
+                ratio = fmt.rotationDegrees % 180 != 0 ? (1f / raw) : raw;
+                resolved = true;
+            }
+        }
+        if (!resolved && mVideoAspect > 0) {
             // MEETUBE(shorts pip): between videos (PiP next) the format is gone for a moment; the
             // 16:9 default then turned the portrait window landscape. Keep the last known shape.
-            width = Math.round(mVideoAspect * 1000);
-            height = 1000;
-        } else if (mShorts != null && mShorts.isActive()) {
-            width = 9;
-            height = 16;
+            ratio = mVideoAspect;
+            resolved = true;
+        } else if (!resolved && mShorts != null && mShorts.isActive()) {
+            ratio = 9f / 16f;
         }
 
-        float ratio = (float) width / height;
         if (ratio < 0.5f) {
             return new Rational(1, 2);
         }
         if (ratio > 2.3f) {
             return new Rational(23, 10);
         }
-        return new Rational(width, height);
+        return new Rational(Math.round(ratio * 1000), 1000);
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -5303,10 +5323,39 @@ public class MobilePlaybackActivity extends MobileActivity
         }
     }
 
+    private boolean mPipTransitionHidden;
+
+    @Override
+    public void onPictureInPictureUiStateChanged(@NonNull android.app.PictureInPictureUiState state) {
+        super.onPictureInPictureUiStateChanged(state);
+        if (Build.VERSION.SDK_INT >= 35) {
+            if (state.isTransitioningToPip()) {
+                if (!mIsInPip) {
+                    mPipTransitionHidden = true;
+                    applyPipVideoOnlyLayout();
+                }
+            } else if (mPipTransitionHidden && !mIsInPip && !isInPictureInPictureMode() && !mPipEnterPending) {
+                // Gesture-home transition was cancelled before entering PiP: restore watch chrome.
+                mPipTransitionHidden = false;
+                int orientation = layoutOrientation();
+                applyWatchLayoutForOrientation(orientation);
+                applySystemBarsForOrientation(orientation);
+                if (mTimeBar != null) {
+                    mTimeBar.setVisibility(View.VISIBLE);
+                    updateSeekBarLine();
+                }
+                if (mShorts != null) {
+                    mShorts.setInPip(false);
+                }
+            }
+        }
+    }
+
     @Override
     public void onPictureInPictureModeChanged(boolean isInPictureInPictureMode, Configuration newConfig) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
 
+        mPipTransitionHidden = false;
         mIsInPip = isInPictureInPictureMode;
         // MEETUBE(shorts-pip): drop the nav band and top pin, or the short sat in the window's top part over its blur.
         ViewCompat.requestApplyInsets(findViewById(R.id.mobile_shorts_overlay));

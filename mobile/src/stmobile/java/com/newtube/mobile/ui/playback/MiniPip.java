@@ -178,9 +178,9 @@ public final class MiniPip {
         }
     }
 
-    /** Before Android 12 Home arrives here; from 12 on the auto-enter flag does it (update). */
+    /** Enter PiP on Home / app-switch; acts as a reliable fallback on Android 12+ OEM ROMs where auto-enter does not fire. */
     public void onUserLeaveHint() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S || !supported(mHost) || mPinned || !canFloat()) {
+        if (!supported(mHost) || isPinned() || !canFloat()) {
             return;
         }
         setChromeVisible(false); // the shrink animation captures the live window: no buttons in it
@@ -401,7 +401,7 @@ public final class MiniPip {
     private PictureInPictureParams params(boolean autoEnter, Rational aspect) {
         PictureInPictureParams.Builder builder = new PictureInPictureParams.Builder()
                 .setAspectRatio(aspect)
-                .setActions(Arrays.asList(audioOnly(), playPause()));
+                .setActions(Arrays.asList(audioOnly(), playPause(), nextVideo()));
         // The window grows out of the video inside the card (the frame is fitted to the video's
         // shape): a hint whose aspect matches the window's gives the clean shrink, not a crossfade.
         View video = mCard.findViewById(R.id.mobile_mini_player_frame);
@@ -461,6 +461,16 @@ public final class MiniPip {
                 new Intent(MobilePlaybackActivity.ACTION_PIP_AUDIO).setPackage(mHost.getPackageName()),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         return new RemoteAction(Icon.createWithResource(mHost, R.drawable.ic_player_headphones), label, label, intent);
+    }
+
+    /** Next video from the floating PiP popup. */
+    @RequiresApi(Build.VERSION_CODES.O)
+    private RemoteAction nextVideo() {
+        String label = mHost.getString(R.string.mobile_player_next);
+        PendingIntent intent = PendingIntent.getBroadcast(mHost, 2,
+                new Intent(MobilePlaybackActivity.ACTION_PIP_NEXT).setPackage(mHost.getPackageName()),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        return new RemoteAction(Icon.createWithResource(mHost, R.drawable.ic_player_next), label, label, intent);
     }
 
     /** Host destroyed, possibly still in PiP where onModeChanged(false) never came: drop the receiver. */

@@ -25,21 +25,17 @@ import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REPO = "yashoncode/meetube"
+REPO = "shihabx01/tubeprime"
 # x86_64 and anything else get the universal APK (arm64-v8a + armeabi-v7a), the README's "not sure"
-# file: x86_64 devices run it through ARM translation. One without translation had no release APK
-# to install in the first place (the x86 one runs only where 32-bit x86 is also supported).
+# file: x86_64 devices run it through ARM translation.
 ABIS = ["arm64-v8a", "armeabi-v7a", "x86"]
 SKIP_SECTIONS = re.compile(r"still limited|behind the scenes|todav[ií]a limitad|sigue limitad|entre bastidores",
                            re.IGNORECASE)
-MAX_LINES_PER_VERSION = 6
-BRAND = re.compile(r"\bMee(?:Tune|Tube)\w*")  # MeeTune, MeeTuneMix, MeeTube: never translated
+MAX_LINES_PER_VERSION = 8
+BRAND = re.compile(r"\b(?:TubePrime|PrimeFlow|Mee(?:Tune|Tube)\w*)\b")
 # The last line of the newest version's notes in the update sheet and "What's new".
 SUPPORT_LINES = {
-    "en": "If MeeTube makes your day a little better, please consider buying me a coffee (sudo brew coffee in About). "
-          "It keeps the updates coming. No pressure at all, thank you for being here ❤️",
-    "es": "Si MeeTube te alegra un poco el día, considera invitarme a un café (sudo brew coffee en Acerca de). "
-          "Así siguen llegando las actualizaciones. Sin ninguna presión, gracias por estar aquí ❤️",
+    "en": "Enjoying TubePrime? Support via Binance Pay (You → Support TubePrime) or drop a ⭐ on GitHub ❤️",
 }
 
 
@@ -62,8 +58,6 @@ def app_languages():
 
 def translate(lines, target):
     """lines in target, one for one, or None when Google Translate fails or merges lines."""
-    # The names go through as __0__, __1__: translated, MeeTune came back "MeetTune" in Spanish and
-    # "PoznajTuneMix" in Polish.
     names = []
 
     def hide(match):
@@ -75,7 +69,6 @@ def translate(lines, target):
         "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&dt=t&tl=" + target,
         data=urllib.parse.urlencode({"q": text}).encode(),
         headers={"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-                 # a script's own agent is sent to a captcha page, a browser's is not
                  "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
                                "Chrome/130.0 Safari/537.36"})
     try:
@@ -149,58 +142,66 @@ def parse_changelog(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", required=True, help="release tag, e.g. v1.10.3")
+    ap.add_argument("--tag", required=True, help="release tag, e.g. v1.0.8")
     ap.add_argument("--dist", required=True, help="folder with the release APKs")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--version-code", type=int, default=None, help="explicit Android versionCode")
+    ap.add_argument("--notes-file", default=None, help="optional newline-separated changelog notes")
+    ap.add_argument("--no-translate", action="store_true", help="skip Google Translate network calls")
     ap.add_argument("--versions", type=int, default=4, help="how many versions' changelogs to list")
     args = ap.parse_args()
 
     name = args.tag[1:] if args.tag.startswith("v") else args.tag
-    english = parse_changelog(ROOT / "CHANGELOG.md")
-    written = {key: parse_changelog(ROOT / f"CHANGELOG.{key}.md") for key in app_languages()
-               if (ROOT / f"CHANGELOG.{key}.md").is_file()}
-    newest = next(iter(english), None)
-    if newest != name:
-        sys.exit(f"CHANGELOG.md starts at {newest}, not {name}")
-
-    gradle = (ROOT / "mobile" / "build.gradle").read_text(encoding="utf-8")
-    # The stmobile flavor's pair (defaultConfig still carries upstream's 2387 / "31.97").
-    # The versionCode closest above that versionName: comments and the betas' ternary sit between them.
-    named = re.search(r'versionName\b[^\n]*"' + re.escape(name) + '( [^"]+)?"', gradle)
-    codes = re.findall(r'^\s*versionCode\s+(\d+)', gradle[:named.start()], re.M) if named else []
-    if not codes or int(codes[-1]) != version_code(name):
-        sys.exit(f"build.gradle has no versionCode {version_code(name)} for versionName {name}")
+    code = args.version_code if args.version_code is not None else version_code(name)
 
     dist = pathlib.Path(args.dist)
     base = f"https://github.com/{REPO}/releases/download/{args.tag}"
     package = {}
     for abi in ABIS:
-        apk = f"MeeTube_{name}_{abi}.apk"
+        apk = f"TubePrime_{name}_{abi}.apk"
         if (dist / apk).is_file():
             package[f"downloadUrlList_{abi}"] = [f"{base}/{apk}"]
             package[f"downloadSize_{abi}"] = (dist / apk).stat().st_size
-    universal = f"MeeTube_{name}_universal.apk"
+    universal = f"TubePrime_{name}_universal.apk"
     if not (dist / universal).is_file():
         sys.exit(f"{universal} is missing from {dist}")
     package["downloadUrlList"] = [f"{base}/{universal}"]
     package["downloadSize"] = (dist / universal).stat().st_size
 
     manifest = {"package": package}
-    for version in list(english)[:args.versions]:
-        entry = {"versionCode": version_code(version),
-                 "changelog": english[version][:MAX_LINES_PER_VERSION]}
-        for key, target in app_languages().items():
-            lines = (written.get(key) or {}).get(version) or translate(entry["changelog"], target)
-            if lines:
-                entry["changelog_" + key] = lines[:MAX_LINES_PER_VERSION]
-        manifest[version] = entry
-    newest = manifest[name]
-    newest["changelog"].append(SUPPORT_LINES["en"])
-    for field in [f for f in newest if f.startswith("changelog_")]:
-        key = field[len("changelog_"):]
-        line = SUPPORT_LINES.get(key) or (translate([SUPPORT_LINES["en"]], app_languages()[key]) or [None])[0]
-        if line:
-            newest[field].append(line)
+    if args.notes_file:
+        raw_lines = [plain(line.lstrip("-•* ").strip())
+                     for line in pathlib.Path(args.notes_file).read_text(encoding="utf-8").splitlines()
+                     if line.strip()]
+        notes = [line for line in raw_lines if line][:MAX_LINES_PER_VERSION]
+        if not notes:
+            notes = [f"TubePrime {name} update with improvements and fixes."]
+        manifest[name] = {"versionCode": code, "changelog": notes}
+    else:
+        english = parse_changelog(ROOT / "CHANGELOG.md")
+        written = {key: parse_changelog(ROOT / f"CHANGELOG.{key}.md") for key in app_languages()
+                   if (ROOT / f"CHANGELOG.{key}.md").is_file()}
+        newest = next(iter(english), None)
+        if newest != name:
+            sys.exit(f"CHANGELOG.md starts at {newest}, not {name}")
+        for version in list(english)[:args.versions]:
+            entry = {"versionCode": version_code(version),
+                     "changelog": english[version][:MAX_LINES_PER_VERSION]}
+            if not args.no_translate:
+                for key, target in app_languages().items():
+                    lines = (written.get(key) or {}).get(version) or translate(entry["changelog"], target)
+                    if lines:
+                        entry["changelog_" + key] = lines[:MAX_LINES_PER_VERSION]
+            manifest[version] = entry
+
+    newest_entry = manifest[name]
+    newest_entry["changelog"].append(SUPPORT_LINES["en"])
+    if not args.no_translate:
+        for field in [f for f in newest_entry if f.startswith("changelog_")]:
+            key = field[len("changelog_"):]
+            line = SUPPORT_LINES.get(key) or (translate([SUPPORT_LINES["en"]], app_languages()[key]) or [None])[0]
+            if line:
+                newest_entry[field].append(line)
 
     pathlib.Path(args.out).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
