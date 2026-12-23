@@ -8,13 +8,20 @@
 -keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,RuntimeInvisibleAnnotations,RuntimeInvisibleParameterAnnotations
 -keepattributes InnerClasses,EnclosingMethod
 
-# Keep all TubePrime & SmartTube/MediaServiceCore classes (including googleapi OAuth2 UserCodeResult,
-# googlecommon JsonPath/Retrofit converters, youtubeapi, prefs, WebView JS bridges, SABR, Cast, etc.)
-# while R8 still shrinks heavy unused third-party libraries and unused resources.
--keep class com.liskovsoft.** { *; }
--keep class com.newtube.** { *; }
+# Keep reflection/OAuth2/JsonPath/Gson/API packages (including googleapi UserCodeResult,
+# googlecommon JsonPath/Retrofit converters, youtubeapi, prefs, WebView JS sign-in bridges)
+# while letting R8 shrink unused legacy TV/okhttp/okio/third-party code to stay < 30 MB.
+-keep class com.liskovsoft.googleapi.** { *; }
+-keep class com.liskovsoft.googlecommon.** { *; }
+-keep class com.liskovsoft.youtubeapi.** { *; }
+-keep class com.liskovsoft.mediaserviceinterfaces.** { *; }
+-keep class com.liskovsoft.sharedutils.** { *; }
+-keep class com.liskovsoft.smartyoutubetv2.common.prefs.** { *; }
+-keep class com.newtube.mobile.ui.signin.** { *; }
+-keep class com.newtube.mobile.ui.common.Accent { *; }
+-keep class com.newtube.mobile.ui.common.AppIcon { *; }
 
-# Keep WebView @JavascriptInterface, Retrofit HTTP interfaces, and Gson/JsonPath annotated fields
+# Keep WebView @JavascriptInterface, Retrofit HTTP interfaces, and Gson annotated fields
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
     @com.google.gson.annotations.SerializedName <fields>;
@@ -33,14 +40,12 @@
 -keep class com.github.zjupure.** { *; }
 -keep class com.integration.webp.** { *; }
 
-# Keep Protobuf (SABR / VoiceTranslator), Gson, JsonPath, Retrofit, OkHttp, DoubleTapPlayerView
+# Keep Protobuf (SABR / VoiceTranslator), Gson, JsonPath, Retrofit, DoubleTapPlayerView
 -keep class * extends com.google.protobuf.GeneratedMessageLite { *; }
 -keep class com.google.gson.** { *; }
 -keep class com.jayway.jsonpath.** { *; }
 -keep class net.minidev.json.** { *; }
 -keep class retrofit2.** { *; }
--keep class okhttp3.** { *; }
--keep class okio.** { *; }
 -keep class com.github.vkay94.** { *; }
 -keep class dev.mobile.dadb.** { *; }
 
