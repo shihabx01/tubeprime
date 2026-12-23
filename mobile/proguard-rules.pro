@@ -5,15 +5,23 @@
 -keepattributes SourceFile,LineNumberTable
 -keepattributes Signature
 -keepattributes *Annotation*
+-keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,RuntimeInvisibleAnnotations,RuntimeInvisibleParameterAnnotations
 -keepattributes InnerClasses,EnclosingMethod
 
-# Keep all TubePrime & SmartTube/MediaServiceCore reflection & JsonPath/Gson DTO classes
--keep class com.liskovsoft.youtubeapi.** { *; }
--keep class com.liskovsoft.mediaserviceinterfaces.** { *; }
--keep class com.liskovsoft.sharedutils.** { *; }
--keep class com.liskovsoft.smartyoutubetv2.common.prefs.** { *; }
--keep class com.newtube.mobile.ui.common.Accent { *; }
--keep class com.newtube.mobile.ui.common.AppIcon { *; }
+# Keep all TubePrime & SmartTube/MediaServiceCore classes (including googleapi OAuth2 UserCodeResult,
+# googlecommon JsonPath/Retrofit converters, youtubeapi, prefs, WebView JS bridges, SABR, Cast, etc.)
+# while R8 still shrinks heavy unused third-party libraries and unused resources.
+-keep class com.liskovsoft.** { *; }
+-keep class com.newtube.** { *; }
+
+# Keep WebView @JavascriptInterface, Retrofit HTTP interfaces, and Gson/JsonPath annotated fields
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+-keep interface * {
+    @retrofit2.http.* <methods>;
+}
 
 # Keep JNI native bindings (J2V8, Cronet, Conscrypt, FFmpeg Media3, Glide WebP)
 -keep class com.eclipsesource.v8.** { *; }
@@ -29,7 +37,10 @@
 -keep class * extends com.google.protobuf.GeneratedMessageLite { *; }
 -keep class com.google.gson.** { *; }
 -keep class com.jayway.jsonpath.** { *; }
+-keep class net.minidev.json.** { *; }
 -keep class retrofit2.** { *; }
+-keep class okhttp3.** { *; }
+-keep class okio.** { *; }
 -keep class com.github.vkay94.** { *; }
 -keep class dev.mobile.dadb.** { *; }
 
