@@ -11,8 +11,8 @@ import java.util.function.Consumer;
 
 /**
  * F-Droid / store-compliant stub for KaraokePack.
- * Dynamic runtime DEX/native-library downloading and DexClassLoader execution are omitted
- * in fdroidRelease to comply with F-Droid's inclusion policy.
+ * Dynamic add-on downloading and runtime code loading are omitted in fdroidRelease
+ * to comply with F-Droid's inclusion policy.
  */
 public final class KaraokePack {
     public enum State { UNSUPPORTED, NOT_DOWNLOADED, DOWNLOADING, READY }
