@@ -11,8 +11,8 @@ import java.util.function.Consumer;
 
 /**
  * F-Droid / store-compliant stub for DiscordAddon.
- * Dynamic DEX downloading and DexClassLoader execution are omitted in fdroidRelease
- * to comply with F-Droid's inclusion policy (no runtime download of executable code).
+ * Dynamic add-on downloading and runtime code loading are omitted in fdroidRelease
+ * to comply with F-Droid's inclusion policy.
  */
 public final class DiscordAddon {
     public static final boolean SUPPORTED = false;
